@@ -13,7 +13,7 @@ for (const key of Object.keys(dictionaries.ms)) lookup[key] = key;
 
 function option(label, value) {
   let attribute = value;
-  const node = {nodeValue:label, parentElement:{tagName:'OPTION'}};
+  const node = {nodeValue:label, parentElement:{tagName:'OPTION',closest:()=>null}};
   return {node, get value(){return attribute === undefined ? node.nodeValue : attribute;},
     get explicit(){return attribute !== undefined;}, setAttribute(key,value){assert.equal(key,'value');attribute=value;}};
 }

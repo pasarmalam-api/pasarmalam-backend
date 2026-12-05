@@ -1,0 +1,23 @@
+@media(max-width:600px){
+  .product-list-table,.product-list-table tbody{display:block!important;width:100%!important;white-space:normal!important;overflow:visible!important}
+  .product-list-table thead{display:none}
+  .product-list-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;padding:14px 0;border-bottom:1px solid #dce3e8}
+  .product-list-table td{display:block;min-width:0;max-width:100%;padding:0;border:0;overflow-wrap:anywhere;white-space:normal}
+  .product-list-table td:first-child,.product-list-table td:last-child{grid-column:1/-1}
+  .product-list-table td:first-child .selling-photo{float:left;margin:0 10px 8px 0}
+  .product-list-table td:first-child b{font-size:14px!important}
+  .product-list-table td::before{display:block;font-size:12px;font-weight:600;color:#65746f}
+  .product-list-table td:nth-child(2)::before{content:'Price'}
+  .product-list-table td:nth-child(3)::before{content:'Stock'}
+  .product-list-table td:nth-child(4)::before{content:'Condition'}
+  .product-list-table td:nth-child(5)::before{content:'Shipping'}
+  .product-list-table td:last-child button{width:100%;min-height:44px;margin-top:4px}
+  html[lang=ms] .product-list-table td:nth-child(2)::before{content:'Harga'}
+  html[lang=ms] .product-list-table td:nth-child(3)::before{content:'Stok'}
+  html[lang=ms] .product-list-table td:nth-child(4)::before{content:'Keadaan'}
+  html[lang=ms] .product-list-table td:nth-child(5)::before{content:'Penghantaran'}
+  html[lang=zh] .product-list-table td:nth-child(2)::before{content:'\4ef7\683c'}
+  html[lang=zh] .product-list-table td:nth-child(3)::before{content:'\5e93\5b58'}
+  html[lang=zh] .product-list-table td:nth-child(4)::before{content:'\6210\8272'}
+  html[lang=zh] .product-list-table td:nth-child(5)::before{content:'\914d\9001'}
+}

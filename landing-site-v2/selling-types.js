@@ -7,6 +7,9 @@
   function minimum(product) {
     return Math.max(types[product.selling_mode]?.minimum || 1, Number(product.minimum_order) || 1);
   }
+  function unitPrice(value) {
+    return 'RM'+Number(value||0).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:20});
+  }
   function badge(product) {
     if (!['bulk', 'factory'].includes(product.selling_mode)) return '';
     return `<p class="tag selling-type"><strong>${types[product.selling_mode].name}</strong> | MOQ ${minimum(product)} units | Price per unit</p>`;
@@ -30,6 +33,6 @@
     input.min = floor;
     input.value = mode === 'retail' ? 1 : reset ? floor : Math.max(floor, Number(input.value) || floor);
   }
-  root.PMSelling = {types, minimum, badge, photoBadge, labelPhoto, editor};
+  root.PMSelling = {types, minimum, unitPrice, badge, photoBadge, labelPhoto, editor};
   if (typeof module === 'object' && module.exports) module.exports = root.PMSelling;
 })(typeof window === 'object' ? window : globalThis);

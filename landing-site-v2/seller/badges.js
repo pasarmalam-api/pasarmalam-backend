@@ -35,12 +35,137 @@
     "Delivered":"\u5df2\u9001\u8fbe","Completed":"\u5df2\u5b8c\u6210","Cancelled":"\u5df2\u53d6\u6d88","Save Update":"\u4fdd\u5b58\u66f4\u65b0","Detail":"\u8be6\u60c5","Tracking / rider note":"\u8ddf\u8e2a / \u9a91\u624b\u5907\u6ce8","Payment pending. Do not pack yet.":"\u4ed8\u6b3e\u5f85\u786e\u8ba4\u3002\u8bf7\u6682\u52ff\u6253\u5305\u3002","Mark Shipped":"\u6807\u8bb0\u5df2\u53d1\u8d27","Mark Delivered":"\u6807\u8bb0\u5df2\u9001\u8fbe","Complete":"\u5b8c\u6210","No orders in this tab.":"\u6b64\u6807\u7b7e\u6682\u65e0\u8ba2\u5355\u3002",
     "Required":"\u5fc5\u586b","Not matched":"\u4e0d\u5339\u914d","not submitted":"\u672a\u63d0\u4ea4","Optional":"\u53ef\u9009","Current Status":"\u5f53\u524d\u72b6\u6001","Requirement":"\u8981\u6c42","Full Payout":"\u5168\u989d\u63d0\u6b3e","Official Badge":"\u5b98\u65b9\u6807\u8bc6","After review":"\u5ba1\u6838\u540e","After SSM":"SSM \u540e","Later":"\u7a0d\u540e","Open SSM Verification":"\u6253\u5f00 SSM \u9a8c\u8bc1","Default shipping: Standard Rider":"\u9ed8\u8ba4\u914d\u9001\uff1aLalamove \u666e\u901a","Return window: platform policy after delivery.":"\u9000\u8d27\u671f\uff1a\u9001\u8fbe\u540e\u6309\u5e73\u53f0\u653f\u7b56\u3002","Price negotiation: controlled per listing.":"\u8bae\u4ef7\uff1a\u6bcf\u4e2a\u5546\u54c1\u5355\u72ec\u63a7\u5236\u3002","Seller own fleet: available in logistics options.":"\u5356\u5bb6\u81ea\u9001\uff1a\u53ef\u5728\u7269\u6d41\u9009\u9879\u4e2d\u9009\u62e9\u3002"
   });
+  const formCopy={
+  "My Shops": [
+    "Kedai Saya",
+    "\u6211\u7684\u5e97\u94fa"
+  ],
+  "Add Shop": [
+    "Tambah Kedai",
+    "\u6dfb\u52a0\u5e97\u94fa"
+  ],
+  "Branches": [
+    "Cawangan",
+    "\u5206\u5e97"
+  ],
+  "Switch to Buyer": [
+    "Tukar ke Pembeli",
+    "\u5207\u6362\u5230\u4e70\u5bb6"
+  ],
+  "Sign Out": [
+    "Log Keluar",
+    "\u9000\u51fa\u767b\u5f55"
+  ],
+  "Edit Product": [
+    "Edit Produk",
+    "\u7f16\u8f91\u5546\u54c1"
+  ],
+  "Listing Editor": [
+    "Penyunting Produk",
+    "\u5546\u54c1\u7f16\u8f91"
+  ],
+  "Save Changes": [
+    "Simpan Perubahan",
+    "\u4fdd\u5b58\u66f4\u6539"
+  ],
+  "Selling type": [
+    "Jenis jualan",
+    "\u9500\u552e\u7c7b\u578b"
+  ],
+  "Minimum order (units)": [
+    "Pesanan minimum (unit)",
+    "\u6700\u4f4e\u8ba2\u8d2d\u91cf\uff08\u4ef6\uff09"
+  ],
+  "Retail": [
+    "Runcit",
+    "\u96f6\u552e"
+  ],
+  "Bulk / Wholesale": [
+    "Borong",
+    "\u6279\u53d1"
+  ],
+  "Factory Direct": [
+    "Kilang Terus",
+    "\u5de5\u5382\u76f4\u4f9b"
+  ],
+  "Factory Sales": [
+    "Jualan Kilang",
+    "\u5de5\u5382\u76f4\u9500"
+  ],
+  "All listings": [
+    "Semua produk",
+    "\u5168\u90e8\u5546\u54c1"
+  ],
+  "Packed weight per item": [
+    "Berat bungkusan seunit",
+    "\u5355\u4ef6\u5305\u88c5\u91cd\u91cf"
+  ],
+  "Packed weight": [
+    "Berat bungkusan",
+    "\u5305\u88c5\u91cd\u91cf"
+  ],
+  "Weight unit": [
+    "Unit berat",
+    "\u91cd\u91cf\u5355\u4f4d"
+  ],
+  "Price per unit (RM)": [
+    "Harga seunit (RM)",
+    "\u5355\u4ef7\uff08RM\uff09"
+  ],
+  "Storage classification": [
+    "Kategori penyimpanan",
+    "\u50a8\u5b58\u7c7b\u522b"
+  ],
+  "Not specified": [
+    "Tidak dinyatakan",
+    "\u672a\u6307\u5b9a"
+  ],
+  "Shelf-stable groceries (no refrigeration)": [
+    "Barangan runcit tahan simpan (tanpa penyejukan)",
+    "\u5e38\u6e29\u98df\u54c1\uff08\u65e0\u9700\u51b7\u85cf\uff09"
+  ],
+  "Sealed canned drink (no refrigeration)": [
+    "Minuman tin bertutup (tanpa penyejukan)",
+    "\u5bc6\u5c01\u7f50\u88c5\u996e\u6599\uff08\u65e0\u9700\u51b7\u85cf\uff09"
+  ],
+  "Fresh / hot / chilled / frozen / perishable": [
+    "Segar / panas / dingin / beku / mudah rosak",
+    "\u751f\u9c9c\uff0f\u70ed\u98df\uff0f\u51b7\u85cf\uff0f\u51b7\u51bb\uff0f\u6613\u8150\u5546\u54c1"
+  ],
+  "Shop category": [
+    "Kategori kedai",
+    "\u5e97\u94fa\u7c7b\u522b"
+  ],
+  "Shop Settings": [
+    "Tetapan Kedai",
+    "\u5e97\u94fa\u8bbe\u7f6e"
+  ],
+  "Bulk orders: minimum 10 units.": [
+    "Pesanan borong: minimum 10 unit.",
+    "\u6279\u53d1\u8ba2\u5355\uff1a\u6700\u4f4e10\u4ef6\u3002"
+  ],
+  "Sellers may set a higher minimum.": [
+    "Penjual boleh menetapkan minimum yang lebih tinggi.",
+    "\u5356\u5bb6\u53ef\u8bbe\u7f6e\u66f4\u9ad8\u7684\u6700\u4f4e\u8ba2\u8d2d\u91cf\u3002"
+  ],
+  "Mandatory payment: direct bank transfer to TANITOOLUWA VENTURES at Public Bank.": [
+    "Bayaran wajib: pindahan bank terus kepada TANITOOLUWA VENTURES di Public Bank.",
+    "\u6307\u5b9a\u4ed8\u6b3e\u65b9\u5f0f\uff1a\u76f4\u63a5\u94f6\u884c\u8f6c\u8d26\u81f3TANITOOLUWA VENTURES\u7684Public Bank\u8d26\u6237\u3002"
+  ],
+  "Billplz, cash and pay on arrival are not available for bulk orders.": [
+    "Billplz, tunai dan bayaran semasa ketibaan tidak tersedia untuk pesanan borong.",
+    "\u6279\u53d1\u8ba2\u5355\u4e0d\u652f\u6301Billplz\u3001\u73b0\u91d1\u6216\u8d27\u5230\u4ed8\u6b3e\u3002"
+  ],
+  "Local bulk: 5% commission from the first sale. Factory Direct: minimum 500 units (or higher), 3% commission from the first sale. Factory orders also require the company Public Bank transfer.": [
+    "Borong tempatan: komisen 5% daripada jualan pertama. Kilang Terus: minimum 500 unit (atau lebih), komisen 3% daripada jualan pertama. Pesanan kilang juga wajib menggunakan pindahan ke akaun Public Bank syarikat.",
+    "\u672c\u5730\u6279\u53d1\uff1a\u9996\u7b14\u9500\u552e\u8d77\u6536\u53d65%\u4f63\u91d1\u3002\u5de5\u5382\u76f4\u4f9b\uff1a\u6700\u4f4e500\u4ef6\uff08\u6216\u66f4\u9ad8\uff09\uff0c\u9996\u7b14\u9500\u552e\u8d77\u6536\u53d63%\u4f63\u91d1\u3002\u5de5\u5382\u8ba2\u5355\u540c\u6837\u987b\u8f6c\u8d26\u81f3\u516c\u53f8Public Bank\u8d26\u6237\u3002"
+  ]
+};
+  Object.entries(formCopy).forEach(([key,values])=>{dictionary.en[key]=key;dictionary.ms[key]=values[0];dictionary.zh[key]=values[1];});
   function currentLang(){const stored=localStorage.getItem(LANG_KEY);if(stored==="ms"||stored==="en"||stored==="zh")return stored;localStorage.setItem(LANG_KEY,"ms");return"ms"}
   function sourceMap(){const map={};[dictionary.ms,dictionary.en,dictionary.zh].forEach(group=>Object.entries(group).forEach(([key,value])=>{map[value]=key}));return map}
   function cleanVisibleText(value){
     return String(value||"")
-      .replace(/\b(Cloudinary|Postgres|Auth Seller|Voucher Test|Test Item|System test|Automated return|Buyer Bad|Seller Test|Bad Product|demo|test|should-fail|notification test|button live test)\b/gi,"")
-      .replace(/\b\d{5,}\b/g,"")
       .replace(/\s{2,}/g," ")
       .trim();
   }
@@ -73,7 +198,7 @@
     });
     document.querySelectorAll(".seller-lang-toggle").forEach(button=>{if(button.textContent!==labels[lang])button.textContent=labels[lang]});
     const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode(node){if(!node.nodeValue.trim())return NodeFilter.FILTER_REJECT;if(node.parentElement&&["SCRIPT","STYLE","TEXTAREA"].includes(node.parentElement.tagName))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT;}});
-    const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+    const nodes=[];while(walker.nextNode())if(!walker.currentNode.parentElement?.closest('[translate="no"],[data-no-translate]'))nodes.push(walker.currentNode);
     nodes.forEach(node=>{const raw=node.nodeValue.trim(),next=translateText(raw,lang,lookup);if(next!==raw)node.nodeValue=node.nodeValue.replace(raw,next)});
     document.querySelectorAll("input[placeholder],textarea[placeholder]").forEach(el=>{const raw=el.getAttribute("placeholder"),key=lookup[raw]||raw,next=(dictionary[lang]&&dictionary[lang][key])||raw;if(next!==raw)el.setAttribute("placeholder",next)});
   }

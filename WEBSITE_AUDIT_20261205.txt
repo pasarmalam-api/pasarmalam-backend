@@ -1,0 +1,92 @@
+PASARMALAM WEBSITE AUDIT
+Date: 5 December 2026 (Malaysia)
+
+SCOPE AND SAFETY
+Buyer and seller web pages, links, shared graphics, responsive rendering,
+registration, product add/edit, language switching, checkout routing and
+selected backend rules. Admin rendering was checked against the committed
+admin baseline, with the reviewed responsive CSS applied. Unfinished admin
+promotions and other pre-existing work were excluded from this release.
+No customer account, seller listing, bank record or real order was created,
+edited, approved or deleted during these tests. No card payment was made.
+
+FIXES
+1. Buyer translated select options now retain their original submitted values,
+   matching the seller publishing fix already released as 52a8524.
+2. Seller translation no longer deletes long numbers or words such as Test
+   and Demo from legitimate visible content. Stock and references are retained.
+3. Added missing Malay/Chinese product-form labels, store types, storage labels
+   and bulk/factory payment explanations. Seller-authored product titles,
+   descriptions and shop names can be explicitly excluded from UI translation.
+4. Seller product rows become a compact labelled mobile layout. Edit remains
+   reachable without horizontal table scrolling at 320px and 393px.
+5. Product unit prices preserve fractional-sen values such as RM0.175 instead
+   of displaying RM0.17. Checkout totals remain two-decimal amounts. No price,
+   commission or payment-account setting was changed.
+6. Admin grid panels have bounded minimum widths so the Logistics table does
+   not force the entire small-screen page wider than its viewport.
+
+VERIFIED TEST RESULTS
+- Buyer/seller destination audit: 54 pages, no missing local destinations,
+  missing referenced assets, duplicate IDs or missing shared session scripts.
+- Browser page rendering: 54 pages at 320, 393, 768 and 1440 CSS pixels;
+  216 checks, no page-level overflow, uncaught page errors, missing local assets
+  or Unicode replacement characters. Final price-display pages rechecked.
+- Seller registration: nine browser cases (EN/MS/ZH x retail/bulk/factory).
+  Required fields, OTP flow, MyKad/passport values, failed-request draft
+  retention, retry and confirmation passed, using mocked endpoints only.
+- Seller product publishing/editing: six browser cases, EN/MS/ZH, using the
+  reported seller values: price 0.175, stock 10000, MOQ 200, weight 0.0159kg.
+- Checkout: six browser cases (360/768px x retail/bulk/factory). Delivery fee
+  stays included; quote ID is sent instead of trusting client-supplied fees;
+  retail reaches Billplz; bulk/factory reach direct-transfer instructions.
+- Product-list actions: twelve cases (four widths x three languages), Edit
+  navigates correctly; stock 12345 and seller title remain intact.
+- Language safety: repeated EN/MS/ZH switches preserve form values, postcodes,
+  references, long numbers and explicitly protected seller-authored text.
+- Focused backend regression suite: 103 tests passed across seller operations,
+  shops, store types, bulk, Billplz card-profile validation, COD policy, buyer
+  addresses/reset, chat, campaign discounts and admin recovery.
+- Company information pages: four pages at 360/1440px passed link/layout checks.
+- Admin rendering: 21 committed pages at 320/1440px passed navigation, overflow,
+  replacement-character and uncaught-error checks after the CSS correction.
+
+LIVE OBSERVATIONS
+- The production buyer home rendered at 360x800 without horizontal overflow.
+  No broken loaded product images were found in that live check.
+- The live backend /api/payments/options returned:
+  {"online":{"available":true,"card":true}}
+  This confirms configured availability, NOT a completed bank transaction.
+
+LIMITS / NOT A BLANKET PRODUCTION SIGN-OFF
+- The exploratory legacy suite is not all green. Its initial frontend run
+  passed 29 of 40 scripts. Several older mocks omit newly required store types,
+  use obsolete page roots/options or assume an older admin navigation count.
+  The initial broad backend run reported 7 failures and 19 errors in 262 tests,
+  including missing mock payment configuration and older registration fixtures.
+  A separate legacy admin test also has a mock database without shop_owner_id.
+  These old harnesses need maintenance; their failures must not be hidden or
+  treated as proof that every live flow is healthy. New focused browser tests
+  cover the registration, publishing and checkout paths described above.
+- Real OTP/reset-email receipt, Cloudinary uploads, courier booking/collection,
+  card/FPX settlement, refunds and payouts were not exercised against production.
+- Browser viewport tests are not physical Android/Huawei/iPhone device tests.
+- Seller-authored descriptions and uploaded product photos are not translated
+  automatically. Interface translation must not rewrite seller content.
+- The live Peanut Butter 340g listing still displayed RM0.00 during inspection.
+  Its owner must confirm the real price; no price was invented or changed.
+- Shipping, payments and third-party service outages still need operational
+  monitoring. A successful local test is not a guarantee of future availability.
+
+REPRODUCIBLE CHECKS
+node test_website_pages_browser.cjs
+node test_marketplace_registration_browser.cjs
+node test_seller_product_publish_browser.cjs
+node test_marketplace_checkout_browser.cjs
+node test_marketplace_language_safety.cjs
+node test_seller_product_list_browser.cjs
+node test_unit_price_display.cjs
+python test_marketplace_routes.py
+
+Screenshots and raw exploratory results are in:
+../outputs/website-audit-20261205/

@@ -138,6 +138,19 @@
     'If the item has an issue, submit return/refund before the deadline.':['Jika terdapat masalah dengan barang, hantar permohonan pulangan atau bayaran balik sebelum tarikh akhir.','如商品有问题，请在期限内申请退货或退款。']
   };
   Object.entries(pageCopy).forEach(([key,values])=>{dictionary.en[key]=key;dictionary.ms[key]=values[0];dictionary.zh[key]=values[1];});
+  const productCopy={
+    'Fixed':['Tetap','\u56fa\u5b9a\u4ef7'],'Negotiable':['Boleh nego','\u53ef\u8bae\u4ef7'],
+    'Shop open':['Kedai dibuka','\u8425\u4e1a\u4e2d'],'Shop closed':['Kedai ditutup','\u5df2\u6253\u70ca'],
+    'Product photos':['Foto produk','\u5546\u54c1\u7167\u7247'],
+    'Default option':['Pilihan asal','\u9ed8\u8ba4\u9009\u9879'],
+    'Price per unit':['Harga seunit','\u5355\u4ef7'],
+    'Factory Sales':['Jualan Kilang','\u5de5\u5382\u76f4\u9500'],
+    'Factory Direct':['Kilang Terus','\u5de5\u5382\u76f4\u4f9b'],
+    'Bulk / Wholesale':['Borong','\u6279\u53d1'],
+    'Place Factory Order':['Buat Pesanan Kilang','\u63d0\u4ea4\u5de5\u5382\u8ba2\u5355'],
+    'Quantity must be a whole number.':['Kuantiti mestilah nombor bulat.','\u6570\u91cf\u5fc5\u987b\u4e3a\u6574\u6570\u3002']
+  };
+  Object.entries(productCopy).forEach(([key,values])=>{dictionary.en[key]=key;dictionary.ms[key]=values[0];dictionary.zh[key]=values[1];});
   function sourceMap(){
     if(!translationCache){
       const map={Pengecas:"Chargers","\u5145\u7535\u5668":"Chargers"};
@@ -188,9 +201,13 @@
     try{
     const lang=currentLang(),lookup=sourceMap();
     if(document.documentElement.lang!==lang)document.documentElement.lang=lang;
+    document.querySelectorAll('select option:not([value])').forEach(option=>{
+      const value=option.value;
+      option.setAttribute('value',lookup[value]||value);
+    });
     document.querySelectorAll("#langToggle,.buyer-lang-toggle").forEach(button=>{if(button.textContent!==labels[lang])button.textContent=labels[lang]});
     const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode(node){if(!node.nodeValue.trim())return NodeFilter.FILTER_REJECT;if(node.parentElement&&["SCRIPT","STYLE","TEXTAREA"].includes(node.parentElement.tagName))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT;}});
-    const nodes=[];while(walker.nextNode())if(!walker.currentNode.parentElement?.closest('.name,.shop,[data-home-localized]'))nodes.push(walker.currentNode);
+    const nodes=[];while(walker.nextNode())if(!walker.currentNode.parentElement?.closest('.name,.shop,[data-home-localized],[translate="no"],[data-no-translate]'))nodes.push(walker.currentNode);
     nodes.forEach(node=>{const raw=node.nodeValue.trim(),next=translateText(raw,lang,lookup);if(next!==raw)node.nodeValue=node.nodeValue.replace(raw,next)});
     document.querySelectorAll("input[placeholder],textarea[placeholder]").forEach(el=>{const raw=el.getAttribute("placeholder"),key=lookup[raw]||raw,next=(dictionary[lang]&&dictionary[lang][key])||raw;if(next!==raw)el.setAttribute("placeholder",next)});
     }finally{languageObserver?.observe(document.documentElement,languageObserverOptions)}

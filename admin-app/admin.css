@@ -23,3 +23,7 @@ aside{background:#f3f8fc}header{background:#f6fbf8;border-top:3px solid #68b6a2}
 .stat:nth-child(4n+3){background:#fcf0f3;border-color:#edd9e0}
 .stat:nth-child(4n){background:#f8f6e9;border-color:#e7e2c8}
 th{background:#e6f0f3}nav a.active{border-left:3px solid #31977c;padding-left:9px}
+
+.two,.grid,.row,.panel,.stat,.table-scroll{min-width:0;max-width:100%}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:980px){.two{grid-template-columns:minmax(0,1fr)}}
