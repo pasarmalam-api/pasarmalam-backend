@@ -66,6 +66,11 @@
     if(window.PMSellerEntryLanguage){window.PMSellerEntryLanguage.apply();return;}
     const lang=currentLang(),lookup=sourceMap();
     document.documentElement.lang=lang;
+    // Translating an option without a value also changes its submitted value.
+    document.querySelectorAll('select option:not([value])').forEach(option=>{
+      const value=option.value;
+      option.setAttribute('value',lookup[value]||value);
+    });
     document.querySelectorAll(".seller-lang-toggle").forEach(button=>{if(button.textContent!==labels[lang])button.textContent=labels[lang]});
     const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode(node){if(!node.nodeValue.trim())return NodeFilter.FILTER_REJECT;if(node.parentElement&&["SCRIPT","STYLE","TEXTAREA"].includes(node.parentElement.tagName))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT;}});
     const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
