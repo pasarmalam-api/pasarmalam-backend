@@ -52,6 +52,15 @@ VERIFIED TEST RESULTS
   replacement-character and uncaught-error checks after the CSS correction.
 
 LIVE OBSERVATIONS
+- Render confirmed commit 3db8de9 as the successfully deployed Live release.
+  Public buyer/product and seller/products pages loaded the new dated assets.
+- The separate admin host was updated from its existing 23 November archive.
+  Binary comparison confirmed only admin.css changed; all 30 other files were
+  preserved. Tiiny confirmed success, and live Logistics measured 320px wide
+  in a 320px viewport, with its table scrolling inside the page.
+- Standalone portal roles were checked directly: violet-crissie-18.tiiny.site
+  is the SELLER portal; tomato-germain-74.tiiny.site is the BUYER/Android host.
+  Do not reverse those deployment targets.
 - The production buyer home rendered at 360x800 without horizontal overflow.
   No broken loaded product images were found in that live check.
 - The live backend /api/payments/options returned:

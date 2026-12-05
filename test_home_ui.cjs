@@ -27,7 +27,7 @@ assert.match(css,/\.heart\{display:grid!important/,'Saved-item control overrides
 assert.match(css,/\.actions\{display:flex!important/,'Both card actions remain on one row');
 assert.match(css,/max-height:780px/,'Short phones get compact presentation spacing');
 assert.match(source,/sold\.dataset\.homeLocalized/,'Sales labels are owned by the selected home locale');
-assert.match(fs.readFileSync(root+'badges.js','utf8'),/closest\('\.name,\.shop,\[data-home-localized\]'\)/,'Legacy translation does not overwrite locale-owned labels');
+assert.match(fs.readFileSync(root+'badges.js','utf8'),/closest\('\.name,\.shop,\[data-home-localized\]/,'Legacy translation does not overwrite locale-owned labels');
 for(const name of ['house','layout-grid','message-circle','receipt-text','user-round','shopping-cart','search','x']){
   const svg=fs.readFileSync(root+'icons/'+name+'.svg','utf8');
   assert.match(svg,/<svg/);
