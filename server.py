@@ -10,6 +10,7 @@ import seller_ai
 import chat
 import easyparcel
 import account_deletion
+import admin_mfa
 import hashlib
 import hmac
 import json
@@ -193,8 +194,17 @@ def verify_password(password, stored):
     return hmac.compare_digest(expected, stored)
 
 
-def make_token(user):
+def make_token(user, mfa_version=None):
     payload = {"id": user["id"], "role": user["role"], "name": user["name"], "email": user.get("email", ""), "shop_name": user.get("shop_name", ""), "exp": now() + 60 * 60 * 24 * 30}
+    if user['role'] == 'admin':
+        required = admin_mfa.version(connect, user['id'])
+        if required and (not mfa_version or not hmac.compare_digest(required, mfa_version)):
+            raise PermissionError('Admin authenticator verification required')
+        with connect() as con:
+            row = con.execute('SELECT password FROM users WHERE id=?', (user['id'],)).fetchone()
+        payload['password_version'] = admin_mfa.password_version(row['password'], AUTH_SECRET)
+        payload['admin_mfa_version'] = required
+        payload['exp'] = now() + 60 * 60 * 8
     if user['role'] in ('buyer', 'seller'):
         with connect() as con:
             shop = con.execute('SELECT shop_owner_id FROM users WHERE id=?', (user['id'],)).fetchone()
@@ -460,6 +470,7 @@ def init_db():
         migrate_reviews(con)
         migrate_returns(con)
         migrate_users(con)
+        admin_mfa.migrate(con)
         migrate_passwords(con)
         seed(con)
         sync_demo_seller_ownership(con)
@@ -1294,6 +1305,8 @@ def send_json(handler, status, payload):
     body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
     handler.send_response(status)
     handler.send_header("Content-Type", "application/json; charset=utf-8")
+    if getattr(handler, 'path', '').startswith(('/api/auth/', '/api/admin/mfa/')):
+        handler.send_header('Cache-Control', 'no-store')
     handler.send_header("Access-Control-Allow-Origin", "*")
     handler.send_header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
     handler.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization, X-PM-Token")
@@ -1402,9 +1415,20 @@ class Handler(BaseHTTPRequestHandler):
                     return None
         if not row or row["status"] != "active":
             return None
+        if row['role'] == 'admin':
+            required = admin_mfa.version(connect, row['id'])
+            if required and (not payload.get('admin_mfa_version') or not hmac.compare_digest(required, payload['admin_mfa_version'])):
+                return None
+            expected = admin_mfa.password_version(row['password'], AUTH_SECRET)
+            if payload.get('password_version') and not hmac.compare_digest(expected, payload['password_version']):
+                return None
+            if required and not payload.get('password_version'):
+                return None
         user = row_to_dict(row)
         user['email'] = owner['email']
         user['account_id'] = owner_id
+        if user['role'] == 'admin':
+            user['_admin_mfa_version'] = payload.get('admin_mfa_version', '')
         # A seller retains shopping access; the signed session selects its mode.
         mode = payload.get('role', user['role'])
         if mode == 'buyer' and user['role'] in ('buyer', 'seller'):
@@ -1500,6 +1524,7 @@ class Handler(BaseHTTPRequestHandler):
                 "/api/profile": self.get_buyer_profile,
                 "/api/account/deletion": self.account_deletion_status,
                 "/api/admin/account-deletions": self.admin_account_deletions,
+                "/api/admin/mfa/status": self.admin_mfa_status,
                 "/api/integrations/easyparcel/callback": self.easyparcel_callback,
                 "/api/integrations/easyparcel/authorize": self.easyparcel_authorize,
                 "/api/admin/easyparcel/status": self.easyparcel_admin,
@@ -1581,6 +1606,12 @@ class Handler(BaseHTTPRequestHandler):
                 self.signup(data)
             elif parsed.path == "/api/auth/login":
                 self.login(data)
+            elif parsed.path == "/api/auth/admin-mfa":
+                self.verify_admin_mfa(data)
+            elif parsed.path == "/api/admin/mfa/setup":
+                self.setup_admin_mfa(data)
+            elif parsed.path == "/api/admin/mfa/confirm":
+                self.confirm_admin_mfa(data)
             elif parsed.path == "/api/auth/switch-role":
                 self.switch_role(data)
             elif parsed.path == "/api/seller/onboarding":
@@ -2369,10 +2400,49 @@ class Handler(BaseHTTPRequestHandler):
             send_json(self, 403, {"error": "Seller account is waiting for admin approval"})
             return
         if not user["password"].startswith("pbkdf2_sha256$"):
+            user['password'] = hash_password(data.get('password', ''))
             with connect() as con:
-                con.execute("UPDATE users SET password = ? WHERE id = ?", (hash_password(data.get("password", "")), user["id"]))
+                con.execute("UPDATE users SET password = ? WHERE id = ?", (user['password'], user["id"]))
+        if user['role'] == 'admin':
+            challenge = admin_mfa.challenge(connect, user, AUTH_SECRET)
+            if challenge:
+                send_json(self, 200, {'mfa_required': True, 'challenge': challenge, 'expires_in': 300})
+                return
         user.pop("password", None)
         send_json(self, 200, {"token": make_token(user), "user": user})
+
+    def admin_mfa_status(self):
+        user = self.require_user('admin')
+        state = admin_mfa.state(connect, user['id'])
+        state['configured'] = state['configured'] and len(AUTH_SECRET) >= 32 and AUTH_SECRET != 'pasarmalam-dev-secret-change-me'
+        send_json(self, 200, state)
+
+
+    def setup_admin_mfa(self, data):
+        user = self.require_user('admin')
+        if len(AUTH_SECRET) < 32 or AUTH_SECRET == 'pasarmalam-dev-secret-change-me':
+            raise PermissionError('Configure a strong production AUTH_SECRET before enabling admin 2FA')
+        with connect() as con:
+            row = con.execute('SELECT password FROM users WHERE id=?', (user['id'],)).fetchone()
+        if not verify_password(str(data.get('current_password', '')), row['password']):
+            raise PermissionError('Current password is incorrect')
+        send_json(self, 200, admin_mfa.start(connect, user['id'], user['email']))
+
+
+    def confirm_admin_mfa(self, data):
+        user = self.require_user('admin')
+        result = admin_mfa.confirm(connect, user['id'], data.get('code', ''))
+        send_json(self, 200, {'enabled': True, 'recovery_codes': result['recovery_codes'],
+                              'token': make_token(user, mfa_version=result['version'])})
+
+
+    def verify_admin_mfa(self, data):
+        result = admin_mfa.verify(connect, data.get('challenge', ''), data.get('code', ''), AUTH_SECRET)
+        with connect() as con:
+            user = row_to_dict(con.execute('SELECT * FROM users WHERE id=?', (result['user_id'],)).fetchone())
+        user.pop('password', None)
+        send_json(self, 200, {'token': make_token(user, mfa_version=result['version']), 'user': user})
+
 
     def get_buyer_profile(self):
         user = self.require_user('buyer')
@@ -2470,7 +2540,7 @@ class Handler(BaseHTTPRequestHandler):
         row['role'] = user['role']
         row['email'] = user['email']
         row['account_id'] = seller_shops.account_id(user)
-        send_json(self, 200, {"ok": True, "user": row, "token": make_token(row)})
+        send_json(self, 200, {"ok": True, "user": row, "token": make_token(row, mfa_version=user.get('_admin_mfa_version'))})
 
     def change_password(self, data):
         user = self.require_user()

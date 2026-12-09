@@ -1,0 +1,48 @@
+Admin 2FA - deployment and private activation
+
+NOT LIVE UNTIL BOTH BACKEND AND ADMIN HOST ARE UPDATED.
+NOT ENABLED UNTIL THE ACCOUNT OWNER FINISHES ENROLLMENT.
+
+Tests: 18 security unit tests, 1 real HTTP integration test, 4 existing recovery
+tests and the frontend state-flow test. Only temporary test databases are used.
+
+1. Publish the reviewed-only patch using deploy-admin-mfa.sh.
+   It excludes unrelated promotions, Firebase, seller and checkout work.
+2. In the backend Render service, privately create ADMIN_MFA_ENCRYPTION_KEY.
+   Generate a Fernet key locally with the command below, then paste it only
+   into Render's environment editor, never chat or Git. Keep a secure backup.
+   python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+   Never rotate/delete this key without migrating existing encrypted MFA seeds.
+   Keep the existing AUTH_SECRET unchanged if it is a strong production secret
+   of at least 32 characters. The development default cannot enable MFA.
+   If a weak value is found, arrange a deliberate secret rotation first; that
+   signs out buyer and seller sessions too. Never send any secret in chat.
+3. Save, rebuild and deploy the backend. Verify /api/admin/mfa/status requires
+   an authenticated admin and reports configured=true before enrollment.
+4. Replace the existing Tiiny admin website with release-zips/admin-2fa-20261209.zip.
+   This ZIP is based on committed admin files plus only this security change.
+5. Account owner: log in, open Settings > Two-factor authentication (security.html),
+   enter your password privately, scan the local setup QR in your authenticator,
+   and confirm the displayed code yourself. Do not share the seed, QR, codes or
+   backup codes in chat. Enabling MFA changes a login credential and must be
+   completed by the owner, not by automated browser input.
+6. Save the eight backup codes privately. They work once, only after the password.
+   Existing admin sessions are invalidated after activation. The setup code
+   cannot be reused immediately at sign-in; wait for the next 30-second code.
+7. Sign out and test a new login. Password alone must return a challenge and no
+   session token. Complete with a fresh authenticator code. Verify old sessions
+   are denied and buyer/seller sign-in is unchanged.
+
+Security details:
+- TOTP with PyOTP; setup seed encrypted using cryptography Fernet.
+- No third-party QR service: QR generated locally on the backend.
+- Ten-minute pending setup, five-minute password-bound login challenge.
+- Persistent per-admin rate limit: five bad attempts, five-minute cooldown.
+- Last accepted counter stored atomically to reject OTP reuse.
+- Recovery codes stored only as SHA-256 hashes of 96-bit random values.
+- Password reset does not disable MFA; pending challenges are password-bound.
+- Recovery-code sign-in rotates the MFA session version, revoking old sessions.
+- Admin sessions expire after eight hours.
+- No self-service removal of MFA in this release; do not remove MFA database rows.
+
+Source guidance: https://pyauth.github.io/pyotp/

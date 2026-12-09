@@ -18,6 +18,7 @@ async function api(path,options={}){const headers={"Content-Type":"application/j
 function money(v){return `RM${Number(v||0).toFixed(2)}`}
 function esc(v){return String(v??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]))}
 function requireAdmin(){const u=user();if(!token()||u.role!=="admin")location.href="login.html"}
+if(location.pathname.endsWith('/settings.html')){const link=document.createElement('a');link.href='security.html';link.textContent='Two-factor authentication';link.className='item';document.querySelector('main')?.prepend(link)}
 async function login(){const d=await api("/api/auth/login",{method:"POST",body:JSON.stringify({email:email.value,password:password.value})});if(d.user?.role!=="admin"){status.textContent="Admin access required";return}localStorage.setItem("pm_admin_token",d.token);localStorage.setItem("pm_admin_user",JSON.stringify(d.user));location.href="index.html"}
 function logout(){localStorage.removeItem("pm_admin_token");localStorage.removeItem("pm_admin_user");location.href="login.html"}
 function setNavBadge(href,count){document.querySelectorAll(`nav a[href="${href}"]`).forEach(a=>{let b=a.querySelector(".badge-count");if(!b){b=document.createElement("span");b.className="badge-count";a.appendChild(b)}b.textContent=count>99?"99+":count;b.classList.toggle("show",count>0)})}
