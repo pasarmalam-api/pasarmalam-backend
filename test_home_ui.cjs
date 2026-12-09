@@ -7,7 +7,8 @@ const css = fs.readFileSync(root+'home-ui.css','utf8');
 const html = fs.readFileSync(root+'index.html','utf8');
 new vm.Script(source);
 assert.match(source,/dialog\.append\(dialogHead, account, language\)/,'Existing account actions are moved, not recreated or dropped');
-assert.match(source,/searchRow\.append\(search, cart\)/,'Existing search and cart handlers remain attached');
+assert.match(source,/searchRow\.append\(search\)/,'Existing search handler remains attached');
+assert.match(source,/tools\.append\(select, toggle, cart\)/,'Existing cart handler moves to the top tools');
 assert.match(source,/language\.click\(\)/,'Language selector uses the shared language handler');
 assert.match(source,/dialog\.showModal\(\)/);
 assert.match(source,/toggle\.focus\(\)/,'Closing the account menu restores keyboard focus');
@@ -15,7 +16,7 @@ assert.doesNotMatch(source,/localStorage\.(setItem|removeItem)|fetch\(/,'Home pr
 assert.match(css,/-webkit-line-clamp:unset!important/,'Full product titles remain readable');
 assert.match(css,/home-product-heading select\{width:100%!important;min-width:0!important/);
 assert.match(html,/home-ui\.css\?v=market-home20261118/);
-assert.match(html,/home-ui\.js\?v=market-home20261118/);
+assert.match(html,/home-ui\.js\?v=marketplace20261209/);
 assert.match(source,/decorateCategories/);
 assert.match(source,/decoratePromo/);
 assert.match(source,/button\.setAttribute\('aria-label'/);

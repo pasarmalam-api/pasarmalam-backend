@@ -1,0 +1,24 @@
+Buyer marketplace theme release, 9 December 2026
+
+Scope: shared buyer presentation across all 28 HTML pages, compact home header,
+emerald/mint categories and controls, coral prices, real photo-search/chat links,
+preserved account/search/cart handlers, and separate in-flow phone navigation.
+No order, payment, stock, seller verification or delivery rules changed.
+
+Automated Chromium browser audit: 224 page/viewport checks passed, no JavaScript
+page errors, no detected page overflow, out-of-viewport controls, header/content
+collisions or content/navigation overlap. Screenshots inspected for home and
+checkout; other screenshots retained in outputs/buyer-theme-20261209.
+Viewports: 320x568, 360x740, 393x852, 412x915, 430x932, 768x1024,
+852x393 landscape and 1440x900 desktop.
+Account dialog, close/focus, photo-search/chat destinations, explore-scroll and
+Malay/English/Chinese selector round trips passed.
+Existing test_home_ui.cjs and test_account_actions.cjs passed.
+
+Tests use isolated mock API responses; they do not place orders or charge money.
+Viewport simulation is not physical-device testing or a native iOS Safari run.
+Installed Android/Huawei/iOS source shells use the hosted buyer URL, so this is
+a hosted-content release, not a new native-store binary submission.
+Historical Android Tiiny mirror must also be updated for older installed builds.
+Notifications HTML release includes only the asset version update, not unfinished
+notification-inbox changes. All unrelated work remains outside the release.

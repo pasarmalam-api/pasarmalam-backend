@@ -23,6 +23,8 @@
   function init(){
     if(document.body.dataset.buyerUiReady)return;
     document.body.dataset.buyerUiReady='true';
+    document.body.classList.add('pm-marketplace');
+    const theme=document.createElement('link');theme.rel='stylesheet';theme.href='marketplace-theme.css?v=20261209-1';document.body.append(theme);
     const style=document.createElement('link');style.rel='stylesheet';style.href='../workspace-ui.css?v=reference-home20261117-footer2-banner';document.head.append(style);
     const page=location.pathname.split('/').pop()||'index.html';
     if(['login.html','signup.html','become-seller.html'].includes(page)){
@@ -67,6 +69,25 @@
       if(me){me.dataset.accountNav='true';me.href=signedIn?'profile.html':'login.html?next=profile.html';me.textContent=signedIn?'Me':labels[0];}
     }
     updateAccount();
+    const navIcons=['house','layout-grid','message-circle','receipt-text','user-round'];
+    function decorateNavigation(){
+      const lang=localStorage.getItem('pasarmalam-lang')||'ms';
+      const words={ms:['Laman Utama','Kategori','Chat','Pesanan','Saya'],en:['Home','Categories','Chat','Orders','Me'],zh:['\u9996\u9875','\u5206\u7c7b','\u804a\u5929','\u8ba2\u5355','\u6211']};
+      [...nav.querySelectorAll('a')].forEach((link,index)=>{
+        if(!link.querySelector('img')){
+          const img=document.createElement('img');img.src='icons/'+navIcons[index]+'.svg';img.alt='';img.width=20;img.height=20;
+          const label=document.createElement('span');label.className='pm-nav-label';
+          const badges=[...link.querySelectorAll('.pm-badge')];link.replaceChildren(img,label,...badges);
+        }
+        const label=link.querySelector('span:not(.pm-badge)');
+        const text=(words[lang]||words.ms)[index];
+        if(label&&label.textContent!==text)label.textContent=text;
+      });
+    }
+    new MutationObserver(decorateNavigation).observe(nav,{childList:true,subtree:true});
+    window.addEventListener('pm-language-change',decorateNavigation);
+    new MutationObserver(decorateNavigation).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+    decorateNavigation();
     const initialToken=localStorage.getItem('pm_token');
     window.addEventListener('pageshow',()=>{
       if(localStorage.getItem('pm_token')!==initialToken){window.location.reload();return;}
@@ -74,7 +95,7 @@
     });
     window.addEventListener('storage',event=>{if(['pm_token','pm_user',null].includes(event.key))window.location.reload();});
     new MutationObserver(updateAccount).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-    if(document.body.matches('.buyer-home,.buyer-product')){
+    if(document.body.matches('.buyer-page')){
       const main=document.querySelector('main');
       const moveExtras=()=>document.querySelectorAll('body>.pm-mobile-links,body>.pm-notify-enable').forEach(el=>main?.appendChild(el));
       moveExtras();

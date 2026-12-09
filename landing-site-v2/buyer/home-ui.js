@@ -37,7 +37,7 @@
     const toggle = document.createElement('button'); toggle.type = 'button'; toggle.className = 'home-account-toggle';
     toggle.setAttribute('aria-haspopup','dialog'); toggle.setAttribute('aria-controls','homeAccountDialog');
     toggle.setAttribute('aria-expanded','false'); toggle.append(icon('user-round'));
-    tools.append(select, toggle); bar.append(tools);
+    tools.append(select, toggle, cart); bar.append(tools);
 
     const dialog = document.createElement('dialog'); dialog.id = 'homeAccountDialog'; dialog.className = 'home-account-dialog';
     dialog.setAttribute('aria-labelledby','homeAccountTitle');
@@ -47,7 +47,9 @@
     close.onclick = () => dialog.close(); dialogHead.append(title, close);
     const legacyTools = language.parentElement;
     const searchRow = document.createElement('div'); searchRow.className = 'home-search-row';
-    search.parentElement.before(searchRow); searchRow.append(search, cart);
+    search.parentElement.before(searchRow); searchRow.append(search);
+    const scan=document.createElement('a');scan.className='home-visual-search';scan.href='photo-search.html';scan.append(icon('scan-line'));search.append(scan);
+    const message=document.createElement('a');message.className='home-message';message.href='chat.html';message.append(icon('message-circle'));searchRow.append(message);
     dialog.append(dialogHead, account, language);
     const orders = document.getElementById('ordersButton'); if (orders) dialog.append(orders);
     if (!legacyTools.children.length) legacyTools.remove();
@@ -79,7 +81,9 @@
     const promoTitle = document.createElement('h2');
     const promoText = document.createElement('p');
     const promoPhotos = document.createElement('div'); promoPhotos.className = 'home-promo-products';
-    promoCopy.append(promoTitle, promoText); promo.append(promoCopy, promoPhotos); hero?.append(promo);
+    const explore=document.createElement('a');explore.className='home-explore';explore.href='#products';explore.append(document.createElement('span'),icon('arrow-right'));
+    explore.onclick=event=>{event.preventDefault();document.getElementById('products')?.scrollIntoView({block:'start'});};
+    promoCopy.append(promoTitle, promoText, explore); promo.append(promoCopy, promoPhotos); hero?.append(promo);
     let promoSignature = '';
     function decoratePromo() {
       const cards = [...document.querySelectorAll('#products .card')].filter(card => card.querySelector('.photo img')).slice(0, 2);
@@ -165,6 +169,10 @@
       if (title.textContent !== labels().account) title.textContent = labels().account;
       close.setAttribute('aria-label', labels().close); close.title = labels().close;
       document.getElementById('search').placeholder = labels().search;
+      const extras={ms:['Cari produk, jenama, borong...','Carian foto','Chat','Terokai'],en:['Search products, brands, wholesale...','Search by photo','Chat','Explore Now'],zh:['\u641c\u7d22\u5546\u54c1\u3001\u54c1\u724c\u3001\u6279\u53d1...','\u56fe\u7247\u641c\u7d22','\u804a\u5929','\u7acb\u5373\u9009\u8d2d']};
+      const extra=extras[locale()]||extras.ms;
+      document.getElementById('search').placeholder=extra[0];
+      scan.title=extra[1];scan.setAttribute('aria-label',extra[1]);message.title=extra[2];message.setAttribute('aria-label',extra[2]);explore.querySelector('span').textContent=extra[3];
       promoTitle.textContent = marketplaceText().promo; promoText.textContent = marketplaceText().types;
       if (headingRow?.querySelector('h3')) headingRow.querySelector('h3').textContent = marketplaceText().heading;
       filter?.setAttribute('aria-label',marketplaceText().filter);

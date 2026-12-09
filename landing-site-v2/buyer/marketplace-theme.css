@@ -1,0 +1,116 @@
+/* Shared final presentation layer; no marketplace or payment rules live here. */
+body.buyer-page.pm-marketplace{--brand:#0d7a5f;--bg:#fff;--line:#dfe5e8;--muted:#647078;--ink:#182c30;background:#fff!important;color:#182c30;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif!important;letter-spacing:0}
+.buyer-page.pm-marketplace :is(button,input,select,textarea){font-family:inherit!important;letter-spacing:0;min-width:0;max-width:100%;line-height:1.4}
+.buyer-page.pm-marketplace :is(input,select,textarea){border-color:#cfd8dc;background:#fff;color:#182c30}
+.buyer-page.pm-marketplace :is(.primary,.buy){background:#0d7a5f!important;color:#fff!important;border-color:#0d7a5f!important}
+.buyer-page.pm-marketplace :is(.soft,.outline,.cart,.buyer-back,.buyer-cart-link){background:#fff;color:#0d7a5f;border-color:#dfe5e8}
+.buyer-page.pm-marketplace :is(.price,.total){color:#d9381e!important;font-weight:750}
+.buyer-page.pm-marketplace :is(.muted,.shop-name){color:#647078}
+.buyer-page.pm-marketplace :is(h1,h2,h3){letter-spacing:0;text-shadow:none}
+.buyer-page.pm-marketplace :is(.card,.item,.voucher,.msg){border:1px solid #dfe5e8;border-radius:8px!important;box-shadow:0 1px 3px #18353008}
+.buyer-page.pm-marketplace .msg.me{background:#e6f4f0}
+.buyer-page.pm-marketplace :is(.sheet,dialog){border-radius:8px;max-width:calc(100% - 24px);max-height:calc(100dvh - 24px);overflow:auto}
+.buyer-page.pm-marketplace :is(a,button,input,select,textarea):focus-visible{outline:2px solid #0d7a5f;outline-offset:2px}
+.buyer-page.pm-marketplace :is(.photo,.result-link .photo){background:#fff!important}
+.buyer-page.pm-marketplace .photo img{object-fit:contain!important}
+.buyer-page.pm-marketplace header{padding-top:env(safe-area-inset-top,0px);border-color:#e5eaed}
+.buyer-page.pm-marketplace header .brand h1,.buyer-page.pm-marketplace header .brand h2{font-size:18px!important;line-height:1.3!important}
+.buyer-page.pm-marketplace .buyer-navigation{background:#fff;border-color:#dfe5e8}
+.buyer-page.pm-marketplace .buyer-navigation a{display:flex!important;position:relative;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:58px;padding:8px 4px!important;font-size:11px!important;line-height:1.25!important;color:#647078;border:0;border-top:3px solid transparent;text-decoration:none;overflow-wrap:anywhere}
+.buyer-page.pm-marketplace .buyer-navigation img{display:block;width:20px;height:20px;flex:none;opacity:.75}
+.buyer-page.pm-marketplace .buyer-navigation a[aria-current='page']{color:#0d7a5f;background:#fff;border-top-color:#0d7a5f}
+.buyer-page.pm-marketplace .buyer-navigation a[aria-current='page'] img{filter:invert(35%) sepia(36%) saturate(1193%) hue-rotate(115deg) brightness(88%);opacity:1}
+.buyer-page.pm-marketplace .buyer-navigation .pm-badge{position:absolute;top:2px;left:calc(50% + 6px);min-width:15px;height:15px;padding:0 3px;background:#d9381e;color:#fff;font-size:10px;line-height:15px;margin:0;border-radius:8px}
+.buyer-page.pm-marketplace .buyer-navigation .pm-badge.hide{display:none}
+body.buyer-page.pm-marketplace.home-clean{background:#f7f8fa!important}
+body.buyer-page.pm-marketplace.home-clean>header .bar{grid-template-columns:minmax(0,1fr) auto!important;gap:10px!important;padding:10px 12px!important;max-width:1200px;margin:auto}
+body.buyer-page.pm-marketplace.home-clean>header .bar>.brand{grid-column:1!important;grid-row:1!important;gap:8px;min-height:44px}
+body.buyer-page.pm-marketplace.home-clean>header #homeLogo{width:46px!important;height:46px!important;min-width:46px!important}
+body.buyer-page.pm-marketplace.home-clean>header .brand h1{font-size:18px!important;white-space:normal!important;overflow-wrap:normal}
+body.buyer-page.pm-marketplace.home-clean>header .bar>.home-header-tools{grid-column:2!important;grid-row:1!important;width:auto!important;gap:6px!important;display:flex!important;flex-wrap:nowrap!important}
+body.buyer-page.pm-marketplace.home-clean :is(#homeLanguage,.home-account-toggle,#cartButton,.home-message){width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;display:grid!important;place-items:center;padding:0!important;border:1px solid #dfe5e8;border-radius:6px;background:#fff;color:#182c30}
+body.buyer-page.pm-marketplace.home-clean #homeLanguage{width:52px!important;font-size:12px!important;padding:0 4px!important}
+body.buyer-page.pm-marketplace.home-clean .home-account-toggle,body.buyer-page.pm-marketplace.home-clean #cartButton{border-color:transparent}
+body.buyer-page.pm-marketplace.home-clean #cartButton::after{background:#d9381e;top:0;right:0;border-radius:9px}
+body.buyer-page.pm-marketplace.home-clean>header .bar>.home-search-row{grid-column:1/-1!important;grid-row:2!important;display:flex!important;gap:8px;width:100%}
+body.buyer-page.pm-marketplace.home-clean #searchForm{display:flex!important;flex:1;align-items:center;min-width:0;gap:0!important;padding:3px!important;min-height:44px;border:1px solid #cfd8dc!important;border-radius:24px!important;background:#fff!important}
+body.buyer-page.pm-marketplace.home-clean #search{flex:1;width:0!important;min-width:0!important;height:38px;min-height:38px;font-size:14px!important;border:0;box-shadow:none;padding:0 8px!important;background:transparent}
+body.buyer-page.pm-marketplace.home-clean #searchButton{order:-1;flex:none;width:30px!important;min-width:30px!important;max-width:30px!important;height:34px;min-height:34px!important;margin:0;background:transparent!important}
+body.buyer-page.pm-marketplace.home-clean #searchButton::before{filter:none;opacity:.6;width:18px;height:18px}
+body.buyer-page.pm-marketplace.home-clean .home-visual-search{flex:none;display:grid;place-items:center;width:34px;height:34px;background:#0d7a5f;border-radius:50%;margin:0 2px;text-decoration:none}
+body.buyer-page.pm-marketplace.home-clean .home-visual-search img{width:19px;height:19px;filter:invert(1)}
+body.buyer-page.pm-marketplace.home-clean>main{max-width:1200px!important;margin:auto;padding:0 12px 20px!important}
+body.buyer-page.pm-marketplace.home-clean main .hero{margin:12px 0!important;overflow:visible;background:transparent!important}
+body.buyer-page.pm-marketplace.home-clean .home-market-promo{display:grid;grid-template-columns:minmax(0,1fr) 100px;min-height:110px;padding:12px 14px;gap:8px;border:1px solid #d0e6dd;border-radius:8px;background:linear-gradient(110deg,#e6f4f0,#f5fbf9);overflow:hidden}
+body.buyer-page.pm-marketplace.home-clean .home-promo-copy h2{font-size:20px!important;line-height:1.25!important;margin:0!important;color:#183b33}
+body.buyer-page.pm-marketplace.home-clean .home-promo-copy p{font-size:12px!important;line-height:1.4!important;margin:4px 0 8px!important;color:#49645b}
+body.buyer-page.pm-marketplace.home-clean .home-explore{display:inline-flex;align-items:center;gap:8px;padding:5px 9px;min-height:30px;font-size:12px;color:#0d624d;border:1px solid #b6d7c9;border-radius:16px;text-decoration:none;max-width:100%;background:#fff8}
+body.buyer-page.pm-marketplace.home-clean .home-explore img{width:14px;height:14px;flex:none}
+body.buyer-page.pm-marketplace.home-clean .home-promo-products{gap:6px;min-width:0}
+body.buyer-page.pm-marketplace.home-clean .home-category-strip{padding:4px 0 8px!important;margin:0 0 12px!important;border:0;border-bottom:1px solid #e5eaed;border-radius:0!important;background:#fff!important}
+body.buyer-page.pm-marketplace.home-clean #cats{display:flex!important;gap:4px!important;padding:0!important;overflow-x:auto;scrollbar-width:none}
+body.buyer-page.pm-marketplace.home-clean #cats .cat{flex:0 0 calc((100% - 16px)/5);min-width:58px;width:auto;gap:6px;min-height:76px!important;padding:6px 1px!important;font-size:11px!important;line-height:1.3!important;background:transparent!important}
+body.buyer-page.pm-marketplace.home-clean #cats .cat::before{width:42px;height:42px;border-radius:50%;background-color:#f0f4f5!important;background-size:21px;box-shadow:none}
+body.buyer-page.pm-marketplace.home-clean #cats .cat.active{color:#0d7a5f;font-weight:700}
+body.buyer-page.pm-marketplace.home-clean #cats .cat{position:relative;border-bottom-color:transparent!important}
+body.buyer-page.pm-marketplace.home-clean #cats .cat.active::before{background:#0d7a5f!important}
+body.buyer-page.pm-marketplace.home-clean #cats .cat.active::after{content:'';position:absolute;top:16px;left:calc(50% - 11px);width:22px;height:22px;background:#fff;mask:var(--category-icon) center/contain no-repeat;-webkit-mask:var(--category-icon) center/contain no-repeat}
+.buyer-page.pm-marketplace button:disabled{opacity:.55;cursor:not-allowed}
+body.buyer-page.pm-marketplace.home-clean .section:has(#products){background:transparent!important;border:0!important;border-radius:0!important}
+body.buyer-page.pm-marketplace.home-clean .home-product-heading{padding:0!important;gap:8px;align-items:center!important;flex-wrap:wrap}
+body.buyer-page.pm-marketplace.home-clean .home-product-heading h3{font-size:17px!important;margin:0;line-height:1.35}
+body.buyer-page.pm-marketplace.home-clean .home-product-heading select{max-width:150px!important;border:1px solid #dfe5e8;border-radius:6px;font-size:12px!important;min-height:36px}
+body.buyer-page.pm-marketplace.home-clean #products{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;padding:0!important;align-items:stretch}
+body.buyer-page.pm-marketplace.home-clean #products .card{min-width:0;background:#fff;border:1px solid #dfe5e8;border-radius:8px!important;display:flex;flex-direction:column;overflow:hidden!important}
+body.buyer-page.pm-marketplace.home-clean #products .photo{display:block;height:auto!important;min-height:0;aspect-ratio:1.12!important;background:#fff!important}
+body.buyer-page.pm-marketplace.home-clean #products .photo img{width:100%;height:100%;padding:8px;object-fit:contain!important}
+body.buyer-page.pm-marketplace.home-clean #products .photo>.badge{display:none}
+body.buyer-page.pm-marketplace.home-clean #products .body{display:flex!important;flex:1;flex-direction:column;gap:6px!important;padding:10px!important}
+body.buyer-page.pm-marketplace.home-clean #products .listing-tags{order:-2;display:flex!important;flex-wrap:wrap;margin:0;gap:4px}
+body.buyer-page.pm-marketplace.home-clean #products .listing-tags:empty{display:none!important}
+body.buyer-page.pm-marketplace.home-clean #products .listing-tags .tag{margin:0;font-size:10px!important;line-height:1.3;padding:3px 5px;font-weight:500;border-radius:4px}
+body.buyer-page.pm-marketplace.home-clean #products .name{font-size:13px!important;line-height:1.4!important;font-weight:500!important;min-height:0!important;overflow-wrap:anywhere;display:block!important;overflow:visible!important;-webkit-line-clamp:unset!important}
+body.buyer-page.pm-marketplace.home-clean #products .price{font-size:18px!important;line-height:1.3!important;margin:0!important;gap:3px;color:#d9381e!important}
+body.buyer-page.pm-marketplace.home-clean #products .shop{margin:0;font-size:11px!important;line-height:1.4}
+body.buyer-page.pm-marketplace.home-clean #products .shop-name{font-size:11px!important;line-height:1.4}
+body.buyer-page.pm-marketplace.home-clean #products .selling-type{order:-1;background:#e6f4f0;color:#0d624d;border:0;border-radius:4px;margin:0!important;font-size:10px!important;line-height:1.4!important;padding:4px 5px}
+body.buyer-page.pm-marketplace.home-clean #products .actions{margin-top:auto!important;display:flex!important;justify-content:flex-end;padding-top:4px;gap:6px}
+body.buyer-page.pm-marketplace.home-clean #products .actions button{width:36px;min-width:36px;height:36px;min-height:36px!important;border-radius:6px;font-size:0!important}
+.buyer-page.pm-marketplace .buyer-header-actions{gap:6px}
+.buyer-page.pm-marketplace .buyer-header-actions :is(button,a){min-height:40px}
+@media(max-width:1024px){
+ body.buyer-page.pm-marketplace,body.buyer-page.pm-marketplace.home-clean{display:flex!important;flex-direction:column!important;width:100%;height:100vh!important;height:100dvh!important;min-height:0!important;max-height:100dvh;overflow:hidden!important;padding-bottom:0!important}
+ body.buyer-page.pm-marketplace>header{order:0;flex:0 0 auto;max-height:45vh;max-height:45dvh;overflow-y:auto;position:static!important}
+ body.buyer-page.pm-marketplace>main,body.buyer-page.pm-marketplace.home-clean>main{order:1;flex:1 1 0;min-width:0!important;width:100%!important;min-height:0!important;height:auto!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:contain;scroll-padding-block:12px;margin:0 auto!important;padding:16px 12px 24px!important}
+ body.buyer-page.pm-marketplace.home-clean>main{padding:0 12px 20px!important}
+ body.buyer-page.pm-marketplace>.buyer-navigation,body.buyer-page.pm-marketplace.home-clean>.buyer-navigation{order:100;flex:0 0 auto;position:static!important;inset:auto!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));min-height:0;max-height:30dvh;overflow-y:auto;width:100%;padding:0 4px env(safe-area-inset-bottom,0px)!important;margin:0!important;border:0;border-top:1px solid #e5eaed;z-index:60}
+ .buyer-page.pm-marketplace:not(.buyer-home) header .bar{padding:8px 12px!important;gap:8px!important;display:flex!important;flex-wrap:wrap}
+ .buyer-page.pm-marketplace:not(.buyer-home) header .logo{width:40px!important;height:40px!important;min-width:40px!important}
+ .buyer-page.pm-marketplace:not(.buyer-home) .buyer-header-actions{width:100%;flex-wrap:wrap}
+ .buyer-page.pm-marketplace:not(.buyer-home) .buyer-account-bar{padding:4px 12px!important}
+ .buyer-page.pm-marketplace main :is(.row,.two){grid-template-columns:minmax(0,1fr)!important}
+ .buyer-page.pm-marketplace main :is(button,input,select,textarea){max-width:100%;min-width:0}
+ .buyer-page.pm-marketplace :is(input,select,textarea){font-size:16px!important}
+ .buyer-page.pm-marketplace main :is(h1,h2){font-size:20px!important}
+ .buyer-page.pm-marketplace .pm-mobile-links{position:static!important;margin:16px 0!important;padding:12px 0!important;max-width:100%;flex-wrap:wrap}
+ .buyer-page.pm-marketplace .pm-notify-enable{position:static!important;inset:auto!important;max-width:100%;margin:12px 0!important;box-shadow:none!important}
+ .buyer-page.pm-marketplace .product-layout{grid-template-columns:minmax(0,1fr)!important;gap:16px}
+ .buyer-page.pm-marketplace .product-layout .photo{max-height:360px}
+ .buyer-page.pm-marketplace :is(table,pre){max-width:100%;overflow:auto;display:block}
+}
+@media(max-width:359px){
+ body.buyer-page.pm-marketplace.home-clean>header .bar{padding:8px!important;gap:8px!important}
+ body.buyer-page.pm-marketplace.home-clean>header .brand h1{font-size:15px!important}
+ body.buyer-page.pm-marketplace.home-clean>header #homeLogo{width:38px!important;height:38px!important;min-width:38px!important}
+ body.buyer-page.pm-marketplace.home-clean>header .bar>.home-header-tools{gap:2px!important}
+ body.buyer-page.pm-marketplace.home-clean #homeLanguage{width:44px!important;min-width:44px!important}
+ body.buyer-page.pm-marketplace.home-clean :is(.home-account-toggle,#cartButton){width:34px!important;min-width:34px!important}
+ body.buyer-page.pm-marketplace.home-clean .home-market-promo{grid-template-columns:minmax(0,1fr) 76px;padding:10px;min-height:96px}
+ body.buyer-page.pm-marketplace.home-clean .home-promo-copy h2{font-size:18px!important}
+ body.buyer-page.pm-marketplace.home-clean #products .body{padding:8px!important}
+ body.buyer-page.pm-marketplace.home-clean #products .price{font-size:16px!important}
+}
+@media(min-width:600px){body.buyer-page.pm-marketplace.home-clean #products{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(min-width:1025px){body.buyer-page.pm-marketplace.home-clean #products{grid-template-columns:repeat(5,minmax(0,1fr))!important}.buyer-page.pm-marketplace .buyer-navigation{position:static!important}.buyer-page.pm-marketplace .home-market-promo{max-height:180px}.buyer-page.pm-marketplace .home-promo-products{max-width:140px}}
+@media(max-height:600px) and (max-width:1024px){body.buyer-page.pm-marketplace.home-clean .home-market-promo{min-height:80px;padding:8px 12px}.buyer-page.pm-marketplace .buyer-navigation a{min-height:48px;gap:2px;padding:4px 2px!important}body.buyer-page.pm-marketplace.home-clean #cats .cat{min-height:62px!important}body.buyer-page.pm-marketplace.home-clean #cats .cat::before{width:32px;height:32px}body.buyer-page.pm-marketplace.home-clean #cats .cat.active::after{top:11px;width:22px;height:22px}}
+@media print{body.buyer-page.pm-marketplace{display:block!important;height:auto!important;overflow:visible!important}.buyer-page.pm-marketplace>main{overflow:visible!important;height:auto!important}.buyer-page.pm-marketplace>.buyer-navigation{display:none!important}}
