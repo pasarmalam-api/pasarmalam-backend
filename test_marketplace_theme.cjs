@@ -53,6 +53,9 @@ const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript; ch
  await p.locator('.home-account-toggle').click();assert(await p.locator('#homeAccountDialog').isVisible());await p.locator('.home-dialog-close').click();
  for(const locale of ['ms','zh','en']){await p.selectOption('#homeLanguage',locale);await p.waitForTimeout(100);assert.equal(await p.locator('#homeLanguage').inputValue(),locale);assert.equal(await p.locator('html').getAttribute('lang'),locale);}
  await p.locator('.home-explore').click();assert((await p.locator('#products').boundingBox()).y<400);
+ await p.setViewportSize({width:360,height:780});await p.goto(base+'/buyer/index.html');await p.waitForLoadState('networkidle');await p.selectOption('#homeLanguage','ms');
+ const shortPhone=await p.evaluate(()=>{const nav=document.querySelector('.buyer-navigation').getBoundingClientRect().top;return [...document.querySelectorAll('#products .card')].slice(0,2).every(card=>card.querySelector('.name').getBoundingClientRect().bottom<=nav&&card.querySelector('.price').getBoundingClientRect().bottom<=nav)});
+ assert(shortPhone,'Huawei first-row names and prices must fit above navigation');
  await p.close();
  const result={pages:pages.length,checks:checks.length,failures,errors};fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result,null,2));assert.deepEqual(failures,[]);assert.deepEqual(errors,[]);
  }finally{await browser.close();await new Promise(r=>server.close(r));}

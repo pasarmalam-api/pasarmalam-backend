@@ -113,4 +113,24 @@ body.buyer-page.pm-marketplace.home-clean #products .actions button{width:36px;m
 @media(min-width:600px){body.buyer-page.pm-marketplace.home-clean #products{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media(min-width:1025px){body.buyer-page.pm-marketplace.home-clean #products{grid-template-columns:repeat(5,minmax(0,1fr))!important}.buyer-page.pm-marketplace .buyer-navigation{position:static!important}.buyer-page.pm-marketplace .home-market-promo{max-height:180px}.buyer-page.pm-marketplace .home-promo-products{max-width:140px}}
 @media(max-height:600px) and (max-width:1024px){body.buyer-page.pm-marketplace.home-clean .home-market-promo{min-height:80px;padding:8px 12px}.buyer-page.pm-marketplace .buyer-navigation a{min-height:48px;gap:2px;padding:4px 2px!important}body.buyer-page.pm-marketplace.home-clean #cats .cat{min-height:62px!important}body.buyer-page.pm-marketplace.home-clean #cats .cat::before{width:32px;height:32px}body.buyer-page.pm-marketplace.home-clean #cats .cat.active::after{top:11px;width:22px;height:22px}}
+/* Short portrait phones need less decoration, not clipped product information. */
+@media(max-width:599px) and (max-height:820px) and (orientation:portrait){
+ body.buyer-page.pm-marketplace.home-clean>header .bar{padding-block:6px!important;row-gap:6px!important}
+ body.buyer-page.pm-marketplace.home-clean main .hero{margin:8px 0!important}
+ body.buyer-page.pm-marketplace.home-clean .home-market-promo{grid-template-columns:minmax(0,1fr) 72px;min-height:0;padding:8px 10px;gap:6px}
+ body.buyer-page.pm-marketplace.home-clean .home-promo-copy h2{font-size:17px!important;line-height:1.2!important}
+ body.buyer-page.pm-marketplace.home-clean .home-promo-copy p{font-size:11px!important;margin:3px 0 4px!important}
+ body.buyer-page.pm-marketplace.home-clean .home-explore{min-height:28px;padding:3px 8px;font-size:11px}
+ body.buyer-page.pm-marketplace.home-clean .home-category-strip{padding:0 0 4px!important;margin-bottom:6px!important}
+ body.buyer-page.pm-marketplace.home-clean #cats .cat{min-height:64px!important;gap:3px;padding:4px 1px!important;font-size:10px!important}
+ body.buyer-page.pm-marketplace.home-clean #cats .cat::before{width:32px;height:32px;background-size:18px}
+ body.buyer-page.pm-marketplace.home-clean #cats .cat.active::after{top:9px;left:calc(50% - 11px)}
+ body.buyer-page.pm-marketplace.home-clean .home-product-heading{margin-block:4px 6px!important}
+ body.buyer-page.pm-marketplace.home-clean .home-product-heading h3{font-size:15px!important}
+ body.buyer-page.pm-marketplace.home-clean .home-product-heading select{min-height:32px}
+ body.buyer-page.pm-marketplace.home-clean #products{gap:8px!important}
+ body.buyer-page.pm-marketplace.home-clean #products .photo{aspect-ratio:1.45!important}
+ body.buyer-page.pm-marketplace.home-clean #products .photo img{padding:6px}
+ body.buyer-page.pm-marketplace.home-clean #products .body{gap:4px!important;padding:8px!important}
+}
 @media print{body.buyer-page.pm-marketplace{display:block!important;height:auto!important;overflow:visible!important}.buyer-page.pm-marketplace>main{overflow:visible!important;height:auto!important}.buyer-page.pm-marketplace>.buyer-navigation{display:none!important}}

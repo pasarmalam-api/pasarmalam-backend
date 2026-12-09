@@ -24,7 +24,7 @@
     if(document.body.dataset.buyerUiReady)return;
     document.body.dataset.buyerUiReady='true';
     document.body.classList.add('pm-marketplace');
-    const theme=document.createElement('link');theme.rel='stylesheet';theme.href='marketplace-theme.css?v=20261209-1';document.body.append(theme);
+    const theme=document.createElement('link');theme.rel='stylesheet';theme.href='marketplace-theme.css?v=20261209-2';document.body.append(theme);
     const style=document.createElement('link');style.rel='stylesheet';style.href='../workspace-ui.css?v=reference-home20261117-footer2-banner';document.head.append(style);
     const page=location.pathname.split('/').pop()||'index.html';
     if(['login.html','signup.html','become-seller.html'].includes(page)){
