@@ -65,6 +65,23 @@
     }
     const categorySection = document.getElementById('cats')?.closest('section');
     categorySection?.classList.add('home-category-strip');
+    const categoryList=document.getElementById('cats');
+    const categoryTrack=document.createElement('div');categoryTrack.className='home-category-track';
+    const categoryPrevious=document.createElement('button'),categoryNext=document.createElement('button');
+    categoryPrevious.type=categoryNext.type='button';
+    categoryPrevious.className='home-category-step previous';categoryNext.className='home-category-step next';
+    categoryPrevious.append(icon('arrow-right'));categoryNext.append(icon('arrow-right'));
+    categoryList.before(categoryTrack);categoryTrack.append(categoryPrevious,categoryList,categoryNext);
+    function updateCategoryScroll(){
+      categoryPrevious.disabled=categoryList.scrollLeft<=1;
+      categoryNext.disabled=categoryList.scrollLeft+categoryList.clientWidth>=categoryList.scrollWidth-1;
+    }
+    function slideCategories(direction){
+      categoryList.scrollBy({left:direction*categoryList.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+    }
+    categoryPrevious.onclick=()=>slideCategories(-1);categoryNext.onclick=()=>slideCategories(1);
+    categoryList.addEventListener('scroll',updateCategoryScroll,{passive:true});
+    window.addEventListener('resize',updateCategoryScroll);
     const categoryIcons = {'All':'layout-grid','Phones':'smartphone','Chargers':'cable','Electronics':'headphones','Car Parts':'car','Hardware':'wrench','Stationery':'notebook-pen','Fashion':'shirt','Food':'shopping-basket','Street Food':'utensils'};
     function decorateCategories() {
       document.querySelectorAll('#cats .cat').forEach(button => {
@@ -73,6 +90,7 @@
         button.style.setProperty('--category-icon', `url("icons/${name}.svg")`);
         button.title = button.textContent;
       });
+      requestAnimationFrame(updateCategoryScroll);
     }
     const hero = document.querySelector('main .hero');
     const promo = document.createElement('div'); promo.className = 'home-market-promo home-approved-banner';
@@ -184,6 +202,8 @@
       shortcuts.dataset.homeLocalized='true';
       const languageIndex={ms:0,en:1,zh:2}[locale()] ?? 0;
       [...shortcuts.children].forEach((link,index)=>{link.querySelector('span').textContent=shortcutItems[index][2][languageIndex];});
+      const categoryWords=[['Kategori sebelumnya','Kategori seterusnya'],['Previous categories','Next categories'],['\u4e0a\u4e00\u7ec4\u5206\u7c7b','\u4e0b\u4e00\u7ec4\u5206\u7c7b']][languageIndex];
+      [categoryPrevious,categoryNext].forEach((button,index)=>{button.title=categoryWords[index];button.setAttribute('aria-label',categoryWords[index]);});
       if (headingRow?.querySelector('h3')) headingRow.querySelector('h3').textContent = marketplaceText().heading;
       filter?.setAttribute('aria-label',marketplaceText().filter);
       syncSearch(); decorateNav(); decorateProducts();

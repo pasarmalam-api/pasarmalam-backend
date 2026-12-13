@@ -41,6 +41,11 @@ const server=http.createServer((req,res)=>{
     if(kind==='buyer'&&width<=1024)assert.ok(geometry.main.bottom<=geometry.nav.top+1,'Bottom navigation overlaps scroll area '+name);
     assert.ok(geometry.image.every(i=>i.loaded),'Photo failed to load');
     if(kind==='buyer'){
+     assert.ok(await page.locator('#cats').evaluate(el=>el.scrollWidth>el.clientWidth),'All categories must be reachable by horizontal sliding at '+name);
+     await page.locator('.home-category-step.next').click();
+     await page.waitForFunction(()=>document.getElementById('cats').scrollLeft>0);
+     await page.locator('.home-category-step.previous').click();
+     await page.waitForFunction(()=>document.getElementById('cats').scrollLeft<2);
      assert.equal(geometry.image.length,1,'One approved panoramic artwork fills the banner');
      assert.equal(geometry.image[0].src,'media/approved-marketplace-banner.png');
      if(await page.locator('.home-approved-banner').isVisible()){

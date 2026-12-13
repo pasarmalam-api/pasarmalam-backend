@@ -124,6 +124,18 @@ body.buyer-page.pm-marketplace.home-clean.photo-marketplace .home-promo-copy :is
  body.seller-workspace-refresh.seller-dashboard .seller-photo-banner>div{padding:10px}
 }
 /* Approved panoramic artwork stays decorative; locale text and CTA remain real controls. */
+body.buyer-page.pm-marketplace.home-clean.photo-marketplace .home-category-track{display:grid;grid-template-columns:28px minmax(0,1fr) 28px;align-items:center;gap:4px;width:100%;min-width:0}
+body.buyer-page.pm-marketplace.home-clean.photo-marketplace .home-category-track #cats{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;min-width:0;width:100%;max-width:100%;overflow-x:auto!important;overflow-y:hidden;scroll-snap-type:x proximity;overscroll-behavior-x:contain;scroll-padding-inline:4px;-webkit-overflow-scrolling:touch}
+body.buyer-page.pm-marketplace.home-clean.photo-marketplace .home-category-track #cats .cat{flex:0 0 88px!important;width:88px!important;min-width:88px!important;scroll-snap-align:start}
+body.buyer-page.pm-marketplace.home-clean.photo-marketplace .home-category-step{display:grid;place-items:center;width:28px;height:36px;min-width:0;border:1px solid #dce7e6;border-radius:5px;background:#fff;padding:4px;cursor:pointer}
+body.buyer-page.pm-marketplace.home-clean.photo-marketplace .home-category-step img{width:18px;height:18px}
+body.buyer-page.pm-marketplace.home-clean.photo-marketplace .home-category-step.previous img{transform:rotate(180deg)}
+body.buyer-page.pm-marketplace.home-clean.photo-marketplace .home-category-step:disabled{opacity:.3;cursor:default}
+@media(max-width:760px){
+ body.buyer-page.pm-marketplace.home-clean.photo-marketplace .home-category-track{grid-template-columns:24px minmax(0,1fr) 24px;gap:2px}
+ body.buyer-page.pm-marketplace.home-clean.photo-marketplace .home-category-step{width:24px;height:32px;padding:2px}
+ body.buyer-page.pm-marketplace.home-clean.photo-marketplace .home-category-track #cats .cat{flex-basis:70px!important;width:70px!important;min-width:70px!important}
+}
 body.buyer-page.pm-marketplace.home-clean.photo-marketplace .home-market-promo.home-approved-banner{position:relative;display:block!important;aspect-ratio:5.625;min-height:180px;max-height:240px;isolation:isolate;background:#057e6a!important}
 body.buyer-page.pm-marketplace.home-clean.photo-marketplace .home-approved-banner .home-promo-products{position:absolute;inset:0;z-index:-1;min-height:0;overflow:hidden}
 body.buyer-page.pm-marketplace.home-clean.photo-marketplace .home-approved-banner .home-promo-products>img{position:absolute;top:-45%;left:0;width:100%;height:190%!important;max-height:none!important;object-fit:cover!important;object-position:center!important}
