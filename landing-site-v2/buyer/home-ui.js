@@ -84,17 +84,24 @@
     const explore=document.createElement('a');explore.className='home-explore';explore.href='#products';explore.append(document.createElement('span'),icon('arrow-right'));
     explore.onclick=event=>{event.preventDefault();document.getElementById('products')?.scrollIntoView({block:'start'});};
     promoCopy.append(promoTitle, promoText, explore); promo.append(promoCopy, promoPhotos); hero?.append(promo);
-    let promoSignature = '';
+    const shortcuts = document.createElement('nav'); shortcuts.className = 'home-shortcuts';
+    const shortcutItems = [
+      ['vouchers.html','receipt-text',['Voucher','Vouchers','\u4f18\u60e0\u5238']],
+      ['shipping.html','package',['Penghantaran','Delivery','\u914d\u9001']],
+      ['wishlist.html','heart',['Senarai hajat','Wishlist','\u5fc3\u613f\u5355']],
+      ['chat.html','message-circle',['Chat penjual','Seller chat','\u8054\u7cfb\u5356\u5bb6']],
+      ['returns.html','receipt-text',['Pulangan','Returns','\u9000\u8d27']]
+    ];
+    shortcutItems.forEach(([href,name]) => {
+      const link=document.createElement('a');link.href=href;
+      link.append(icon(name),document.createElement('span'));shortcuts.append(link);
+    });
+    hero?.after(shortcuts);
     function decoratePromo() {
-      const cards = [...document.querySelectorAll('#products .card')].filter(card => card.querySelector('.photo img')).slice(0, 2);
-      const signature = cards.map(card => card.querySelector('.photo').getAttribute('href')).join('|');
-      if (signature === promoSignature) return;
-      promoSignature = signature;
-      promoPhotos.replaceChildren(...cards.map(card => {
-        const link = document.createElement('a'); link.href = card.querySelector('.photo').getAttribute('href');
-        const image = card.querySelector('.photo img').cloneNode(); image.loading = 'eager';
-        link.title = image.alt; link.append(image); return link;
-      }));
+      if (promoPhotos.children.length) return;
+      const image=document.createElement('img');image.src='media/marketplace-electronics.jpg';
+      image.alt='';image.width=1000;image.height=667;image.fetchPriority='high';
+      promoPhotos.append(image);
     }
     const navIcons = ['house','layout-grid','message-circle','receipt-text','user-round'];
     function decorateNav() {
@@ -174,6 +181,9 @@
       document.getElementById('search').placeholder=extra[0];
       scan.title=extra[1];scan.setAttribute('aria-label',extra[1]);message.title=extra[2];message.setAttribute('aria-label',extra[2]);explore.querySelector('span').textContent=extra[3];
       promoTitle.textContent = marketplaceText().promo; promoText.textContent = marketplaceText().types;
+      shortcuts.dataset.homeLocalized='true';
+      const languageIndex={ms:0,en:1,zh:2}[locale()] ?? 0;
+      [...shortcuts.children].forEach((link,index)=>{link.querySelector('span').textContent=shortcutItems[index][2][languageIndex];});
       if (headingRow?.querySelector('h3')) headingRow.querySelector('h3').textContent = marketplaceText().heading;
       filter?.setAttribute('aria-label',marketplaceText().filter);
       syncSearch(); decorateNav(); decorateProducts();
@@ -185,7 +195,7 @@
     new MutationObserver(decorateProducts).observe(document.getElementById('products'), {childList:true,subtree:true});
     new MutationObserver(decorateCategories).observe(document.getElementById('cats'), {childList:true,subtree:true});
     window.addEventListener('pm-language-change', () => queueMicrotask(syncLabels));
-    document.body.classList.add('home-clean'); syncLabels(); syncCart(); decorateCategories();
+    document.body.classList.add('home-clean','photo-marketplace'); syncLabels(); syncCart(); decorateCategories();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

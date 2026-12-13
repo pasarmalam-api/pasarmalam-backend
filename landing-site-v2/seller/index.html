@@ -18,8 +18,8 @@
     .product-title{display:flex;align-items:center;gap:10px}
     @media(max-width:980px){.mini-grid,.quick{grid-template-columns:1fr}.hero h2{font-size:27px}.search{max-width:none}}
   </style>
-<link rel="icon" type="image/jpeg" href="seller-logo.jpg"></head>
-<body>
+<link rel="stylesheet" href="../marketplace-refresh.css?v=photo-refresh20261213"><link rel="icon" type="image/jpeg" href="seller-logo.jpg"></head>
+<body class="seller-workspace-refresh">
 <div class="app">
   <aside>
     <a class="brand" href="index.html">
@@ -68,11 +68,13 @@
         <div><b>Aplikasi mudah alih PasarMalam</b><span>Pasang PasarMalam daripada Google Play.</span></div>
         <button class="google-play-badge image-badge" aria-label="Download PasarMalam on Google Play" onclick="location.href='https://play.google.com/store/apps/details?id=com.pasarmalam.app'"><img src="google-play-badge.png" alt="Download on Google Play"></button>
       </section>
-      <section class="hero">
+      <section class="hero seller-photo-banner">
         <div>
-          <h2>Ruang kerja penjual profesional untuk peniaga PasarMalam</h2>
-          <p>Jejaki jualan, terbitkan produk dengan foto, urus penghantaran, balas pembeli dan kendalikan bayaran balik dalam satu papan pemuka.</p>
+          <h2>Ruang kerja penjual PasarMalam</h2>
+          <p>Urus produk, pesanan dan penghantaran.</p>
+          <a class="primary" href="add-product.html">Tambah Produk</a>
         </div>
+        <img src="media/seller-packing.jpg" alt="" width="1200" height="800" fetchpriority="high">
       </section>
 
       <section class="grid">
@@ -190,7 +192,7 @@ async function loadRates(){if(!hasSellerSession())return;const d=await api("/api
 async function loadReviews(){if(!hasSellerSession())return;const d=await api("/api/reviews");reviewsBox.innerHTML=(d.reviews||[]).slice(0,3).map(r=>`<div class="msg"><div class="stars">${"*".repeat(Number(r.rating)||5)}</div><b>${PMSellerSession.escape(r.title)}</b><div class="muted">${PMSellerSession.escape(r.body)}</div></div>`).join("")}
 loadMetrics();loadProducts();loadOrders();loadReturns();loadWallet();loadMessages();loadRates();loadReviews();
 </script>
-<script src="seller-actions.js?v=page-audit20261111"></script><script src="badges.js?v=page-audit20261111"></script></body>
+<script src="seller-actions.js?v=page-audit20261111"></script><script src="badges.js?v=page-audit20261111"></script><script src="dashboard-ui.js?v=photo-refresh20261213"></script></body>
 </html>
 
 

@@ -1,0 +1,121 @@
+/* Photographic marketplace surfaces; checkout, authentication and data are unchanged. */
+body.buyer-home.home-clean,body.seller-workspace-refresh{background:#f8fafc;color:#172b35;letter-spacing:0}
+body.buyer-home.home-clean main{max-width:1240px}
+body.buyer-home.home-clean header .bar{max-width:1240px}
+body.buyer-home.home-clean #cartButton::after{background:#d9381e;border-radius:20px}
+body.buyer-home.home-clean #searchButton{background:#008e9f}
+body.buyer-home.home-clean .home-market-promo{display:grid!important;grid-template-columns:minmax(0,1fr) 42%;min-height:180px;max-height:210px;padding:0;background:#087b67;border:0;border-radius:8px;overflow:hidden}
+body.buyer-home.home-clean .home-promo-copy{padding:22px 28px}
+body.buyer-home.home-clean .home-promo-copy h2{color:#fff;font-size:30px!important;line-height:1.2!important;max-width:480px}
+body.buyer-home.home-clean .home-promo-copy p{color:#e6faf4;font-size:14px!important;margin:9px 0 12px}
+body.buyer-home.home-clean .home-explore{display:inline-flex!important;align-items:center;gap:8px;background:#fff;color:#075f51;padding:9px 12px;border:0;border-radius:5px;min-height:38px;font-size:13px;font-weight:700;text-decoration:none}
+body.buyer-home.home-clean .home-explore img{width:16px;height:16px}
+body.buyer-home.home-clean .home-promo-products{display:block;height:100%;min-height:180px;overflow:hidden}
+body.buyer-home.home-clean .home-promo-products>img{display:block;width:100%;height:210px;object-fit:cover;padding:0}
+body.buyer-home.home-clean .home-shortcuts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:10px 0;margin:0;max-width:100%}
+body.buyer-home.home-clean .home-shortcuts a{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:48px;padding:8px;border:1px solid #e0e8ec;border-radius:6px;background:#fff;font-size:12px;font-weight:600;color:#24434b;text-decoration:none;overflow-wrap:anywhere}
+body.buyer-home.home-clean .home-shortcuts img{width:22px;height:22px;flex:none}
+body.buyer-home.home-clean .home-shortcuts a:nth-child(2){color:#906219}
+body.buyer-home.home-clean .home-shortcuts a:nth-child(4){color:#6935a5}
+body.buyer-home.home-clean #cats .cat::before{border-radius:50%;background-color:#e8f4f1}
+body.buyer-home.home-clean #cats .cat.active::before{background-color:#d3eee6}
+body.buyer-home.home-clean #products .price{color:#d9381e}
+body.buyer-home.home-clean #products .card{border:1px solid #e2e8ee;box-shadow:0 2px 5px #172b3505}
+body.buyer-home.home-clean :is(a,button,select):focus-visible,body.seller-workspace-refresh :is(a,button,input):focus-visible{outline:2px solid #008b9d;outline-offset:3px}
+body.seller-workspace-refresh .app>aside{background:#fff!important;color:#203943!important;border-right:1px solid #dfe7ec}
+body.seller-workspace-refresh .app>aside .brand{border-color:#e2e8ee}
+body.seller-workspace-refresh .app>aside h1{color:#172b35}
+body.seller-workspace-refresh .app>aside .label{color:#667b85}
+body.seller-workspace-refresh .app>aside .logo{background:#fff;box-shadow:none;border-radius:0;object-fit:contain}
+body.seller-workspace-refresh .app>aside nav a{color:#405963;font-weight:600}
+body.seller-workspace-refresh .app>aside nav a:is(.active,:hover){color:#086d57;background:#e6f4f0}
+body.seller-workspace-refresh .app>aside :is(.seller-lang-toggle,.seller-menu-toggle){color:#086d57;background:#f0f8f6;border:1px solid #bddfd4}
+body.seller-workspace-refresh main>.seller-photo-banner{display:grid!important;grid-template-columns:minmax(0,1fr) 40%;align-items:stretch;min-height:166px;max-height:200px;margin:0 0 16px;padding:0;background:#087b67;border-radius:8px;overflow:hidden}
+body.seller-workspace-refresh .seller-photo-banner>div{padding:22px 26px;align-self:center;min-width:0}
+body.seller-workspace-refresh .seller-photo-banner h2{font-size:24px!important;line-height:1.25;color:#fff;margin:0 0 8px}
+body.seller-workspace-refresh .seller-photo-banner p{display:block!important;color:#e7faf5;font-size:13px;line-height:1.5;margin:0 0 14px}
+body.seller-workspace-refresh .seller-photo-banner img{width:100%;height:200px;object-fit:cover;object-position:center 65%}
+body.seller-workspace-refresh .seller-photo-banner .primary{display:inline-flex;align-items:center;min-height:38px;background:#fff;color:#075f51;padding:8px 12px;font-size:13px;border-radius:5px}
+body.seller-workspace-refresh .stat{box-shadow:none;border-color:#e0e8ec;border-top:3px solid #0a937e}
+body.seller-workspace-refresh .stat:nth-child(2){border-top-color:#b59532}
+body.seller-workspace-refresh .stat:nth-child(3){border-top-color:#008bba}
+body.seller-workspace-refresh .stat:nth-child(4){border-top-color:#8b5eb5}
+body.seller-workspace-refresh .quick{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+body.seller-workspace-refresh .quick a{font-weight:600;min-width:0;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+@media(min-width:1025px){
+ body.buyer-home.home-clean header .bar{grid-template-columns:260px minmax(0,1fr) auto!important;padding:14px 16px!important}
+ body.buyer-home.home-clean header .bar>.brand{grid-column:1!important;grid-row:1!important}
+ body.buyer-home.home-clean .home-search-row{grid-column:2!important;grid-row:1!important}
+ body.buyer-home.home-clean header .bar>.home-header-tools{grid-column:3!important;grid-row:1!important}
+ body.buyer-home.home-clean header .brand .label{display:block!important;color:#667b85;font-size:11px;margin-top:3px}
+ body.buyer-home.home-clean #products{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+@media(max-width:1024px){
+ body.buyer-home.home-clean .home-market-promo{grid-template-columns:minmax(0,1fr) 38%;min-height:98px;max-height:110px}
+ body.buyer-home.home-clean .home-promo-copy{padding:10px 12px}
+ body.buyer-home.home-clean .home-promo-copy h2{font-size:19px!important}
+ body.buyer-home.home-clean .home-promo-copy p{font-size:11px!important;margin:4px 0 6px}
+ body.buyer-home.home-clean .home-explore{min-height:28px;padding:5px 8px;font-size:11px}
+ body.buyer-home.home-clean .home-promo-products{min-height:98px}
+ body.buyer-home.home-clean .home-promo-products>img{height:110px}
+ body.buyer-home.home-clean .home-shortcuts{display:flex;overflow-x:auto;gap:6px;padding:6px 0;scrollbar-width:none}
+ body.buyer-home.home-clean .home-shortcuts a{flex:0 0 auto;min-height:38px;font-size:11px;padding:6px 9px;gap:5px}
+ body.buyer-home.home-clean .home-shortcuts img{width:17px;height:17px}
+ body.seller-workspace-refresh .app>aside nav{background:#fff!important}
+}
+@media(max-width:700px){
+ body.seller-workspace-refresh main>.seller-photo-banner{grid-template-columns:minmax(0,1fr) 34%;min-height:118px;max-height:none;margin-bottom:12px}
+ body.seller-workspace-refresh .seller-photo-banner>div{padding:12px}
+ body.seller-workspace-refresh .seller-photo-banner h2{font-size:18px!important}
+ body.seller-workspace-refresh .seller-photo-banner p{font-size:11px;margin:4px 0 8px}
+ body.seller-workspace-refresh .seller-photo-banner img{height:100%;min-height:118px}
+ body.seller-workspace-refresh .seller-photo-banner .primary{min-height:32px;font-size:12px}
+ body.seller-workspace-refresh .quick{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:360px){
+ body.buyer-home.home-clean .home-promo-copy h2{font-size:17px!important}
+ body.buyer-home.home-clean .home-market-promo{min-height:92px;max-height:104px}
+ body.buyer-home.home-clean .home-promo-products>img{height:104px}
+ body.seller-workspace-refresh .seller-photo-banner h2{font-size:16px!important}
+}
+@media(max-height:500px) and (orientation:landscape){
+ body.buyer-home.home-clean .home-shortcuts,body.seller-workspace-refresh main>.seller-photo-banner{display:none!important}
+}
+/* Win against the previously released theme without altering non-home routes. */
+body.buyer-page.pm-marketplace.home-clean.photo-marketplace .home-market-promo{grid-template-columns:minmax(0,1fr) 42%!important;padding:0!important;gap:0!important;background:#087b67!important;min-height:180px;max-height:210px}
+body.buyer-page.pm-marketplace.home-clean.photo-marketplace .home-promo-copy h2{color:#fff!important;font-size:30px!important}
+body.buyer-page.pm-marketplace.home-clean.photo-marketplace .home-promo-copy p{color:#e6faf4!important}
+body.buyer-page.pm-marketplace.home-clean.photo-marketplace .home-promo-products{display:block!important;width:100%!important;max-width:none!important;min-height:180px;height:100%;margin:0!important;padding:0!important}
+body.buyer-page.pm-marketplace.home-clean.photo-marketplace .home-promo-products>img{width:100%;height:210px!important;object-fit:cover!important;padding:0!important}
+body.buyer-page.pm-marketplace.home-clean.photo-marketplace .home-explore{background:#fff!important;color:#075f51!important;border:0!important;border-radius:5px!important}
+@media(min-width:1025px){
+ body.buyer-page.pm-marketplace.home-clean.photo-marketplace header .bar{grid-template-columns:240px minmax(0,1fr) auto!important}
+ body.buyer-page.pm-marketplace.home-clean.photo-marketplace>header .bar>.home-search-row{grid-column:2!important;grid-row:1!important;width:100%}
+ body.buyer-page.pm-marketplace.home-clean.photo-marketplace header .bar>.home-header-tools{grid-column:3!important;grid-row:1!important}
+ body.buyer-page.pm-marketplace.home-clean.photo-marketplace #products{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+@media(max-width:1024px){
+ body.buyer-page.pm-marketplace.home-clean.photo-marketplace .home-market-promo{grid-template-columns:minmax(0,1fr) 38%!important;min-height:100px;max-height:112px}
+ body.buyer-page.pm-marketplace.home-clean.photo-marketplace .home-promo-copy{padding:8px 12px!important}
+ body.buyer-page.pm-marketplace.home-clean.photo-marketplace .home-promo-copy h2{font-size:18px!important}
+ body.buyer-page.pm-marketplace.home-clean.photo-marketplace .home-promo-products{min-height:100px}
+ body.buyer-page.pm-marketplace.home-clean.photo-marketplace .home-promo-products>img{height:112px!important}
+}
+@media(max-width:700px){
+ body.seller-workspace-refresh.seller-dashboard .app>aside{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important;min-height:62px!important;max-height:none!important;padding:8px!important;gap:6px!important;align-items:center}
+ body.seller-workspace-refresh.seller-dashboard .app>aside .brand{grid-column:1;flex:none;min-width:0!important;border:0;padding:0!important;gap:5px!important}
+ body.seller-workspace-refresh.seller-dashboard .app>aside .brand h1{font-size:14px!important}
+ body.seller-workspace-refresh.seller-dashboard .app>aside :is(.seller-lang-toggle,.seller-menu-toggle){grid-row:1;min-height:36px;font-size:11px!important;padding:5px 7px!important;margin:0!important;min-width:0!important}
+ body.seller-workspace-refresh.seller-dashboard .app>aside .seller-lang-toggle{grid-column:2}
+ body.seller-workspace-refresh.seller-dashboard .app>aside .seller-menu-toggle{grid-column:3}
+ body.seller-workspace-refresh.seller-dashboard .app main>.grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+ body.seller-workspace-refresh.seller-dashboard .app header .top>div:first-child>span{display:none!important}
+ body.seller-workspace-refresh.seller-dashboard .app header .top{gap:8px!important}
+ body.seller-workspace-refresh.seller-dashboard .app header .toolbar{margin-top:0!important;gap:6px!important;display:flex!important;flex-wrap:wrap!important}
+ body.seller-workspace-refresh.seller-dashboard .app header .toolbar .search{flex:1 0 100%;height:38px}
+ body.seller-workspace-refresh.seller-dashboard .app header .toolbar button{min-height:36px!important;font-size:12px!important;padding:5px 8px!important}
+ body.seller-workspace-refresh.seller-dashboard .app header .pm-account-menu :is(a,button){min-height:36px!important;font-size:12px!important;padding:5px 8px!important}
+ body.seller-workspace-refresh.seller-dashboard .app main>.seller-photo-banner{min-height:110px}
+ body.seller-workspace-refresh.seller-dashboard .seller-photo-banner h2{font-size:16px!important}
+ body.seller-workspace-refresh.seller-dashboard .seller-photo-banner>div{padding:10px}
+}
