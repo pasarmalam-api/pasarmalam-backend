@@ -170,6 +170,16 @@
     const lookup=sourceMap(),lang=currentLang(),key=lookup[raw]||raw;
     return (dictionary[lang]&&dictionary[lang][key])||raw;
   }
+  function replacePhrase(text,phrase,replacement){
+    const escaped=phrase.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    return text.replace(new RegExp(escaped,'g'),(match,offset)=>{
+      // UI words must not match inside product brands such as iPhone.
+      const before=text[offset-1]||'',after=text[offset+match.length]||'';
+      if((/^[A-Za-z0-9_]/.test(phrase)&&/[A-Za-z0-9_]/.test(before))||
+         (/[A-Za-z0-9_]$/.test(phrase)&&/[A-Za-z0-9_]/.test(after)))return match;
+      return replacement;
+    });
+  }
   function translateText(value,lang,lookup){
     let text=cleanVisibleText(value);
     const key=lookup[text]||text;
@@ -179,11 +189,11 @@
     // Canonicalise translated phrases before switching languages again.
     sourceMap();
     translationCache.canonical.forEach(([value,source])=>{
-      if(text.includes(value))text=text.split(value).join(source);
+      if(text.includes(value))text=replacePhrase(text,value,source);
     });
     translationCache.phrases.forEach(phrase=>{
       const translated=(dictionary[lang]&&dictionary[lang][phrase])||phrase;
-      if(translated!==phrase&&text.includes(phrase))text=text.split(phrase).join(translated);
+      if(translated!==phrase&&text.includes(phrase))text=replacePhrase(text,phrase,translated);
     });
     if(lang==="ms"){
       text=text
