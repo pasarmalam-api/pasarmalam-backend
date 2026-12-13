@@ -40,7 +40,15 @@ const server=http.createServer((req,res)=>{
     assert.ok(geometry.scrollWidth<=width+1,kind+' horizontal overflow '+name);
     if(kind==='buyer'&&width<=1024)assert.ok(geometry.main.bottom<=geometry.nav.top+1,'Bottom navigation overlaps scroll area '+name);
     assert.ok(geometry.image.every(i=>i.loaded),'Photo failed to load');
-    if(kind==='buyer')assert.equal(geometry.image.length,2,'Food and electronics both fill the banner');
+    if(kind==='buyer'){
+     assert.equal(geometry.image.length,1,'One approved panoramic artwork fills the banner');
+     assert.equal(geometry.image[0].src,'media/approved-marketplace-banner.png');
+     if(await page.locator('.home-approved-banner').isVisible()){
+      const banner=await page.locator('.home-approved-banner').boundingBox();
+      const cta=await page.locator('.home-explore').boundingBox();
+      assert.ok(cta.y+cta.height<=banner.y+banner.height+1,'CTA clipped at '+name);
+     }
+    }
     await page.screenshot({path:path.join(output,kind+'-'+name+'.png'),fullPage:false});
     console.log('PASS',kind,name,width+'x'+height,'photos loaded; no document overflow');
    }
@@ -52,6 +60,8 @@ const server=http.createServer((req,res)=>{
     await page.locator('#homeLanguage').selectOption('zh');
     await page.getByRole('link',{name:'\u8054\u7cfb\u5356\u5bb6',exact:true}).waitFor();
     await page.locator('#homeLanguage').selectOption('ms');
+    await page.locator('.home-explore').click();
+    assert.ok(await page.locator('#products .card').first().isVisible());
     await page.locator('.home-account-toggle').click();
     assert.equal(await page.locator('#homeAccountDialog').evaluate(d=>d.open),true);
     await page.locator('.home-dialog-close').click();

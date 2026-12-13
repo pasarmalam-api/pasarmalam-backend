@@ -75,18 +75,15 @@
       });
     }
     const hero = document.querySelector('main .hero');
-    const promo = document.createElement('div'); promo.className = 'home-market-promo';
+    const promo = document.createElement('div'); promo.className = 'home-market-promo home-approved-banner';
     const promoCopy = document.createElement('div'); promoCopy.className = 'home-promo-copy';
     promoCopy.dataset.homeLocalized = 'true';
     const promoTitle = document.createElement('h2');
     const promoText = document.createElement('p');
-    const foodPhoto=document.createElement('img');foodPhoto.className='home-promo-food';
-    foodPhoto.src='media/marketplace-street-food.jpg';foodPhoto.alt='';
-    foodPhoto.width=1200;foodPhoto.height=794;foodPhoto.fetchPriority='high';
     const promoPhotos = document.createElement('div'); promoPhotos.className = 'home-promo-products';
     const explore=document.createElement('a');explore.className='home-explore';explore.href='#products';explore.append(document.createElement('span'),icon('arrow-right'));
     explore.onclick=event=>{event.preventDefault();document.getElementById('products')?.scrollIntoView({block:'start'});};
-    promoCopy.append(foodPhoto, promoTitle, promoText, explore); promo.append(promoCopy, promoPhotos); hero?.append(promo);
+    promoCopy.append(promoTitle, promoText, explore); promo.append(promoCopy, promoPhotos); hero?.append(promo);
     const shortcuts = document.createElement('nav'); shortcuts.className = 'home-shortcuts';
     const shortcutItems = [
       ['vouchers.html','receipt-text',['Voucher','Vouchers','\u4f18\u60e0\u5238']],
@@ -102,8 +99,8 @@
     hero?.after(shortcuts);
     function decoratePromo() {
       if (promoPhotos.children.length) return;
-      const image=document.createElement('img');image.src='media/marketplace-electronics.jpg';
-      image.alt='';image.width=1000;image.height=667;image.fetchPriority='high';
+      const image=document.createElement('img');image.src='media/approved-marketplace-banner.png';
+      image.alt='';image.width=2172;image.height=724;image.fetchPriority='high';
       promoPhotos.append(image);
     }
     const navIcons = ['house','layout-grid','message-circle','receipt-text','user-round'];

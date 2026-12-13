@@ -15,3 +15,11 @@ License: https://unsplash.com/license
   https://www.pexels.com/photo/delicious-satay-with-peanut-sauce-on-plate-36998500/
   Free Pexels License: https://www.pexels.com/license/
   Representative street-food photograph, not a specific PM seller's dish.
+
+## Approved Buyer Artwork
+
+buyer/media/approved-marketplace-banner.png is derived from the user-supplied
+image_41ffae7a.jpg. The built-in image tool removed only the baked-in heading,
+subtitle and button so localized HTML and a working CTA can replace them.
+The wide artwork is displayed with CSS art direction on narrow screens.
+It is promotional artwork, not a photograph of PM's stock.
