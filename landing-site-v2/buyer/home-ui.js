@@ -80,10 +80,13 @@
     promoCopy.dataset.homeLocalized = 'true';
     const promoTitle = document.createElement('h2');
     const promoText = document.createElement('p');
+    const foodPhoto=document.createElement('img');foodPhoto.className='home-promo-food';
+    foodPhoto.src='media/marketplace-street-food.jpg';foodPhoto.alt='';
+    foodPhoto.width=1200;foodPhoto.height=794;foodPhoto.fetchPriority='high';
     const promoPhotos = document.createElement('div'); promoPhotos.className = 'home-promo-products';
     const explore=document.createElement('a');explore.className='home-explore';explore.href='#products';explore.append(document.createElement('span'),icon('arrow-right'));
     explore.onclick=event=>{event.preventDefault();document.getElementById('products')?.scrollIntoView({block:'start'});};
-    promoCopy.append(promoTitle, promoText, explore); promo.append(promoCopy, promoPhotos); hero?.append(promo);
+    promoCopy.append(foodPhoto, promoTitle, promoText, explore); promo.append(promoCopy, promoPhotos); hero?.append(promo);
     const shortcuts = document.createElement('nav'); shortcuts.className = 'home-shortcuts';
     const shortcutItems = [
       ['vouchers.html','receipt-text',['Voucher','Vouchers','\u4f18\u60e0\u5238']],

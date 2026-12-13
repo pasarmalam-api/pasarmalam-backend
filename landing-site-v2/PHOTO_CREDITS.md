@@ -10,3 +10,8 @@ These are licensed stock photographs, not photographs of PM's stock or team.
   https://unsplash.com/photos/person-holding-cardboard-box-on-table-MGaFENpDCsw
 
 License: https://unsplash.com/license
+
+- buyer/media/marketplace-street-food.jpg: Firman Marek_Brew, Pexels,
+  https://www.pexels.com/photo/delicious-satay-with-peanut-sauce-on-plate-36998500/
+  Free Pexels License: https://www.pexels.com/license/
+  Representative street-food photograph, not a specific PM seller's dish.

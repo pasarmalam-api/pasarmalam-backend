@@ -32,14 +32,15 @@ const server=http.createServer((req,res)=>{
     await page.goto(origin+'/'+kind+'/index.html');
     await page.locator(kind==='buyer'?'.home-clean':'.seller-dashboard').waitFor();
     if(kind==='buyer')await page.locator('#products .card').first().waitFor();
-    await page.waitForFunction(()=>[...document.querySelectorAll('.home-promo-products img,.seller-photo-banner img')].every(img=>img.complete&&img.naturalWidth>0));
+    await page.waitForFunction(()=>[...document.querySelectorAll('.home-promo-products img,.home-promo-food,.seller-photo-banner img')].every(img=>img.complete&&img.naturalWidth>0));
     const geometry=await page.evaluate(()=>{
      const nav=document.querySelector('.buyer-navigation'),main=document.querySelector('main');
-     return {width:innerWidth,scrollWidth:document.documentElement.scrollWidth,main:main.getBoundingClientRect().toJSON(),nav:nav?.getBoundingClientRect().toJSON(),image:[...document.querySelectorAll('.home-promo-products img,.seller-photo-banner img')].map(i=>({loaded:i.naturalWidth>0,src:i.getAttribute('src')}))};
+     return {width:innerWidth,scrollWidth:document.documentElement.scrollWidth,main:main.getBoundingClientRect().toJSON(),nav:nav?.getBoundingClientRect().toJSON(),image:[...document.querySelectorAll('.home-promo-products img,.home-promo-food,.seller-photo-banner img')].map(i=>({loaded:i.naturalWidth>0,src:i.getAttribute('src')}))};
     });
     assert.ok(geometry.scrollWidth<=width+1,kind+' horizontal overflow '+name);
     if(kind==='buyer'&&width<=1024)assert.ok(geometry.main.bottom<=geometry.nav.top+1,'Bottom navigation overlaps scroll area '+name);
     assert.ok(geometry.image.every(i=>i.loaded),'Photo failed to load');
+    if(kind==='buyer')assert.equal(geometry.image.length,2,'Food and electronics both fill the banner');
     await page.screenshot({path:path.join(output,kind+'-'+name+'.png'),fullPage:false});
     console.log('PASS',kind,name,width+'x'+height,'photos loaded; no document overflow');
    }

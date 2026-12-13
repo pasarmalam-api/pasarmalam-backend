@@ -88,6 +88,10 @@ body.buyer-page.pm-marketplace.home-clean.photo-marketplace .home-promo-copy p{c
 body.buyer-page.pm-marketplace.home-clean.photo-marketplace .home-promo-products{display:block!important;width:100%!important;max-width:none!important;min-height:180px;height:100%;margin:0!important;padding:0!important}
 body.buyer-page.pm-marketplace.home-clean.photo-marketplace .home-promo-products>img{width:100%;height:210px!important;object-fit:cover!important;padding:0!important}
 body.buyer-page.pm-marketplace.home-clean.photo-marketplace .home-explore{background:#fff!important;color:#075f51!important;border:0!important;border-radius:5px!important}
+body.buyer-page.pm-marketplace.home-clean.photo-marketplace .home-promo-copy{position:relative;isolation:isolate;align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;overflow:hidden}
+body.buyer-page.pm-marketplace.home-clean.photo-marketplace .home-promo-copy>.home-promo-food{position:absolute;inset:0;z-index:-2;display:block;width:100%;height:100%;object-fit:cover;object-position:center 57%;padding:0}
+body.buyer-page.pm-marketplace.home-clean.photo-marketplace .home-promo-copy::before{content:'';position:absolute;inset:0;z-index:-1;background:#062c2466;pointer-events:none}
+body.buyer-page.pm-marketplace.home-clean.photo-marketplace .home-promo-copy :is(h2,p){text-shadow:0 1px 3px #0008!important}
 @media(min-width:1025px){
  body.buyer-page.pm-marketplace.home-clean.photo-marketplace header .bar{grid-template-columns:240px minmax(0,1fr) auto!important}
  body.buyer-page.pm-marketplace.home-clean.photo-marketplace>header .bar>.home-search-row{grid-column:2!important;grid-row:1!important;width:100%}
