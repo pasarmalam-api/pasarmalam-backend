@@ -20,7 +20,7 @@ class ShopCategoryTest(unittest.TestCase):
             self.assertTrue(all(r['category'] == 'Groceries' for r in con.execute('SELECT category FROM products WHERE seller_id=2')))
 
     def seller(self, seller_id=2):
-        self.handler.current_user = lambda: {'id': seller_id, 'role': 'seller', 'name': 'Category seller', 'shop_name': 'Category shop'}
+        self.handler.current_user = lambda: {'id': seller_id, 'role': 'seller', 'name': 'Category seller', 'shop_name': 'Category shop', 'email': 'seller@example.test'}
 
     def change(self, category, previous=''):
         self.handler.seller_category({'shop_category': category,
@@ -77,24 +77,33 @@ class ShopCategoryTest(unittest.TestCase):
         with self.assertRaises(PermissionError):
             self.handler.seller_category()
 
-    def test_listing_cannot_override_category(self):
+    def test_product_categories_are_independent_of_shop_default(self):
         self.seller()
         payload = dict(name='Test', shop='Test', category='Food', price=10,
                        stock=2, condition='New', price_mode='Fixed', weight_kg=0.5)
-        with self.assertRaises(ValueError):
-            self.handler.create_product(payload)
         self.change('Food')
-        with self.assertRaises(ValueError):
-            self.handler.create_product({**payload, 'category':'Phones'})
         with patch.object(server, 'send_json') as reply:
-            self.handler.create_product(payload)
+            self.handler.create_product({**payload, 'category':'Electronics'})
             product_id = reply.call_args.args[2]['id']
+        with server.connect() as con:
+            self.assertEqual(con.execute('SELECT category FROM products WHERE id=?', (product_id,)).fetchone()[0], 'Electronics')
+            self.assertEqual(con.execute('SELECT shop_category FROM users WHERE id=2').fetchone()[0], 'Food')
+        self.handler.product_by_id('PUT', '/api/products/' + str(product_id), {'category': 'Phones'})
         with self.assertRaises(ValueError):
-            self.handler.product_by_id('PUT', '/api/products/' + str(product_id), {'category': 'Phones'})
-        self.handler.product_by_id('PUT', '/api/products/' + str(product_id), {'category':'Food', 'images':[]})
-        self.change('Phones', 'Food')
+            self.handler.create_product({**payload, 'category':'Not a category'})
         with self.assertRaises(ValueError):
-            self.handler.product_by_id('PUT', '/api/products/' + str(product_id), {'category':'Food'})
+            self.handler.product_by_id('PUT', '/api/products/' + str(product_id), {'category':'Not a category'})
+
+    def test_all_categories_available_to_each_shop(self):
+        with server.connect() as con:
+            for seller_id in (2, 3):
+                for category in server.SHOP_CATEGORIES:
+                    self.handler.require_product_category(con, seller_id, category)
+            for category in ('', None, ['Food'], 'Invalid'):
+                with self.assertRaises(ValueError):
+                    self.handler.require_product_category(con, 2, category)
+            with self.assertRaises(ValueError):
+                self.handler.require_product_category(con, 999999, 'Electronics')
 
     def test_profile_cannot_change_category(self):
         self.seller()

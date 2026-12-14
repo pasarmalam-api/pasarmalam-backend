@@ -53,10 +53,10 @@
       const data = await request();
       selected = data.shop_category || '';
       loaded = true;
-      options(settings ? ['', ...categories] : [selected], selected);
-      select.disabled = !settings;
+      options(['', ...categories], selected);
+      select.disabled = false;
+      if (!settings) select.setAttribute('aria-label', ({en:'Product category',ms:'Kategori produk',zh:'商品类别'})[lang()] || 'Product category');
       if (save) save.disabled = false;
-      if (!selected && !settings) status.textContent = t('missing');
     } catch (error) {
       status.textContent = t('failed');
       retry.hidden = false;
@@ -106,8 +106,8 @@
     persist,
     async require() {
       await ready;
-      if (!loaded || !categories.includes(selected)) throw new Error(t('missing'));
-      return selected;
+      if (!loaded || !categories.includes(select.value)) throw new Error(t('choose'));
+      return select.value;
     }
   };
   document.addEventListener('DOMContentLoaded', init);

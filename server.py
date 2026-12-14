@@ -1919,13 +1919,13 @@ class Handler(BaseHTTPRequestHandler):
         send_json(self, 200, {'shop_category': category, 'categories': SHOP_CATEGORIES, 'product_count': count})
 
     def require_product_category(self, con, seller_id, category):
-        # Lock the owner row so listing writes and bulk category changes serialize.
+        # Keep the owner lock when category settings move existing products.
         suffix = " FOR UPDATE" if USE_POSTGRES else ""
         row = con.execute("SELECT shop_category FROM users WHERE id=?" + suffix, (seller_id,)).fetchone()
-        if not row or not row['shop_category']:
-            raise ValueError("Choose your shop category in Settings before saving products")
-        if category != row['shop_category']:
-            raise ValueError("Product category must match your shop category. Change it in Settings.")
+        if not row:
+            raise ValueError("Shop not found")
+        if not isinstance(category, str) or category not in SHOP_CATEGORIES:
+            raise ValueError("Choose a valid product category")
 
     def seller_availability(self, data=None):
         user = self.require_user("seller")
