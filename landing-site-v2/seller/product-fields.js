@@ -4,6 +4,16 @@
   const unit = document.getElementById('weightUnit');
   const equivalent = document.getElementById('weightEquivalent');
   const storage = document.getElementById('storageClass');
+  const shipping = document.getElementById('shipping');
+  let savedShipping = '';
+  const pickup = () => (shipping ? shipping.value : savedShipping) === 'In-Store Pickup';
+  function syncShipping() {
+    weight.required = !pickup();
+    weight.disabled = pickup();
+    unit.disabled = pickup();
+  }
+  if (shipping) shipping.addEventListener('change', syncShipping);
+  syncShipping();
   function kilograms(value, selectedUnit) {
     const number = Number(value);
     if (!String(value).trim() || !Number.isFinite(number) || number <= 0) {
@@ -31,10 +41,13 @@
   });
   window.PMProductFields = {
     kilograms,
+    pickup,
     read() {
-      return {weight_kg: kilograms(weight.value, unit.value), storage_class: storage.value};
+      return {weight_kg: pickup() ? 0 : kilograms(weight.value, unit.value), storage_class: storage.value};
     },
     load(product) {
+      savedShipping = product.shipping_type || '';
+      syncShipping();
       unit.value = previousUnit = 'g';
       weight.value = Number((Number(product.weight_kg) * 1000).toFixed(6));
       storage.value = product.storage_class || 'unknown';

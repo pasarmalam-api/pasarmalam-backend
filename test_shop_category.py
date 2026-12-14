@@ -105,6 +105,25 @@ class ShopCategoryTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.handler.require_product_category(con, 999999, 'Electronics')
 
+    def test_pickup_tv_can_have_unknown_weight_but_delivery_cannot(self):
+        self.seller()
+        payload = dict(name='LG 86-inch TV - Used / Refurbished', shop='Test',
+                       category='Electronics', price=4946, stock=20, condition='Used',
+                       price_mode='Fixed', weight_kg=0, shipping_type='In-Store Pickup')
+        with patch.object(server, 'send_json') as reply:
+            self.handler.create_product(payload)
+            product_id = reply.call_args.args[2]['id']
+        with server.connect() as con:
+            product = dict(con.execute('SELECT * FROM products WHERE id=?', (product_id,)).fetchone())
+            self.assertEqual(product['stock'], 20)
+            self.assertEqual(product['weight_kg'], 0)
+        with self.assertRaises(ValueError):
+            self.handler.product_by_id('PUT', '/api/products/' + str(product_id), {'shipping_type':'Bulky Item'})
+        for shipping in ('Bulky Item', 'Standard Rider', ''):
+            with self.assertRaises(ValueError):
+                self.handler.validate_product({**payload, 'shipping_type':shipping})
+        self.handler.product_by_id('PUT', '/api/products/' + str(product_id), {'shipping_type':'Bulky Item', 'weight_kg':60})
+
     def test_profile_cannot_change_category(self):
         self.seller()
         self.change('Food')

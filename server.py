@@ -2058,7 +2058,8 @@ class Handler(BaseHTTPRequestHandler):
         for key in ("price", "stock", "weight_kg"):
             if key in data:
                 number = float(data[key])
-                if not math.isfinite(number) or number < 0 or (key == "weight_kg" and number == 0) or (key == "stock" and not number.is_integer()):
+                pickup = data.get('shipping_type') == 'In-Store Pickup'
+                if not math.isfinite(number) or number < 0 or (key == "weight_kg" and number == 0 and not pickup) or (key == "stock" and not number.is_integer()):
                     raise ValueError(f"Invalid {key}")
         if "condition" in data and data["condition"] not in ("New", "Used"):
             raise ValueError("Invalid condition")
