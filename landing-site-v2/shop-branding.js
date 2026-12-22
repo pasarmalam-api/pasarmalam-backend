@@ -1,0 +1,39 @@
+(function(){
+  'use strict';
+  const API=document.currentScript?.dataset.api||'https://pasarmalam-backend.onrender.com';
+  const locale=localStorage.getItem('pasarmalam-lang')||'ms';
+  const words={
+    en:{title:'Shop appearance',logo:'Profile picture',banner:'Shop banner',description:'Shop description',save:'Save appearance',remove:'Remove',loading:'Loading...',uploading:'Uploading...',saved:'Shop appearance saved.',failed:'Unable to load shop appearance. Retry.',retry:'Retry',file:'Choose a JPG, PNG or WebP image up to 8 MB.',login:'Please sign in as a seller.',busy:'Please wait for the image upload.',choose:'Choose photo'},
+    ms:{title:'Penampilan kedai',logo:'Gambar profil',banner:'Sepanduk kedai',description:'Penerangan kedai',save:'Simpan penampilan',remove:'Buang',loading:'Memuatkan...',uploading:'Memuat naik...',saved:'Penampilan kedai disimpan.',failed:'Tidak dapat memuatkan penampilan kedai. Cuba lagi.',retry:'Cuba lagi',file:'Pilih gambar JPG, PNG atau WebP sehingga 8 MB.',login:'Sila log masuk sebagai penjual.',busy:'Sila tunggu muat naik gambar.',choose:'Pilih foto'},
+    zh:{title:'\u5e97\u94fa\u5916\u89c2',logo:'\u5e97\u94fa\u5934\u50cf',banner:'\u5e97\u94fa\u6a2a\u5e45',description:'\u5e97\u94fa\u7b80\u4ecb',save:'\u4fdd\u5b58',remove:'\u79fb\u9664',loading:'\u52a0\u8f7d\u4e2d...',uploading:'\u4e0a\u4f20\u4e2d...',saved:'\u5df2\u4fdd\u5b58',failed:'\u65e0\u6cd5\u52a0\u8f7d\uff0c\u8bf7\u91cd\u8bd5',retry:'\u91cd\u8bd5',file:'\u8bf7\u9009\u62e9\u4e0d\u8d85\u8fc78 MB\u7684JPG\u3001PNG\u6216WebP\u56fe\u7247',login:'\u8bf7\u767b\u5f55\u5356\u5bb6\u8d26\u6237',busy:'\u8bf7\u7b49\u5f85\u4e0a\u4f20',choose:'\u9009\u62e9\u56fe\u7247'}
+  };
+  const t=words[locale]||words.en;
+  function el(tag,attrs={},text){const n=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));if(text!==undefined)n.textContent=text;return n;}
+  function safeImage(value){try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password?u.href:'';}catch{return '';}}
+  async function request(path,options={}){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);try{const r=await fetch(API+path,{...options,signal:controller.signal});const d=await r.json();if(!r.ok||d.error)throw new Error(d.error||'Request failed');return d;}finally{clearTimeout(timer);}}
+  function identity(root,tag='h3'){const cover=el('img',{class:'pm-shop-cover',alt:'',hidden:''});const row=el('div',{class:'pm-shop-identity'}),avatar=el('img',{class:'pm-shop-avatar',alt:'',hidden:''}),name=el(tag),desc=el('p',{class:'pm-shop-description'});row.append(avatar,name);root.append(cover,row,desc);return {cover,avatar,name,desc};}
+  function paint(view,shop){[[view.cover,shop.shop_banner_url],[view.avatar,shop.shop_logo_url]].forEach(([n,url])=>{const valid=safeImage(url);n.hidden=!valid;n.onerror=()=>{n.hidden=true;};if(valid)n.src=valid;else n.removeAttribute('src');});view.name.textContent=shop.shop_name||'';view.desc.textContent=shop.shop_description||'';view.desc.hidden=!shop.shop_description;}
+  async function resize(file,banner){
+    if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>8*1024*1024)throw new Error(t.file);
+    const bitmap=await createImageBitmap(file);
+    try{const ratio=Math.min(1,(banner?1600:512)/Math.max(bitmap.width,bitmap.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*ratio));canvas.height=Math.max(1,Math.round(bitmap.height*ratio));const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);return await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error(t.file)),'image/jpeg',0.88));}finally{bitmap.close();}
+  }
+  async function editor(){
+    const main=document.querySelector('main');if(!main)return;
+    const root=el('section',{class:'pm-shop-branding pm-branding-edit','aria-label':t.title}),heading=el('h2',{},t.title),preview=el('div'),view=identity(preview),fields=el('div',{class:'pm-branding-fields'}),description=el('textarea',{maxlength:'500','aria-label':t.description}),save=el('button',{type:'button',class:'primary'},t.save),retry=el('button',{type:'button',class:'soft',hidden:''},t.retry),status=el('p',{role:'status','aria-live':'polite'});
+    const state={shop_logo_url:'',shop_banner_url:'',shop_description:''};let loading=true,busy=false;
+    const controls=[];
+    function lock(){save.disabled=loading||busy;controls.forEach(n=>n.disabled=loading||busy);description.disabled=loading||busy;}
+    for(const [key,label] of [['shop_logo_url',t.logo],['shop_banner_url',t.banner]]){
+      const group=el('label',{},label),input=el('input',{type:'file',accept:'image/jpeg,image/png,image/webp','aria-label':label}),remove=el('button',{type:'button',class:'soft','aria-label':t.remove+' '+label},t.remove);controls.push(input,remove);
+      input.onchange=async()=>{const file=input.files[0];if(!file||busy)return;busy=true;lock();status.textContent=t.uploading;try{const body=new FormData();body.append('file',await resize(file,key==='shop_banner_url'),'shop.jpg');body.append('upload_preset','pasarmalam_products');body.append('folder','pasarmalam/shops');const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),60000);let r;try{r=await fetch('https://api.cloudinary.com/v1_1/dn68sok6b/image/upload',{method:'POST',body,signal:controller.signal});}finally{clearTimeout(timer);}const d=await r.json();if(!r.ok||!safeImage(d.secure_url))throw new Error(d.error?.message||t.file);state[key]=d.secure_url;paint(view,state);status.textContent='';}catch(e){status.textContent=e.message;}finally{busy=false;input.value='';lock();}};
+      remove.onclick=()=>{state[key]='';paint(view,state);};group.append(input,remove);fields.append(group);
+    }
+    async function load(){loading=true;retry.hidden=true;lock();status.textContent=t.loading;try{const token=localStorage.getItem('pm_token');if(!token)throw new Error(t.login);const d=await request('/api/seller/branding',{headers:{Authorization:'Bearer '+token}});Object.assign(state,d.shop);description.value=state.shop_description;paint(view,state);loading=false;status.textContent='';}catch(e){status.textContent=t.failed+' '+e.message;retry.hidden=false;}finally{lock();}}
+    save.onclick=async()=>{if(loading||busy)return;busy=true;lock();try{const d=await request('/api/seller/branding',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+(localStorage.getItem('pm_token')||'')},body:JSON.stringify({shop_logo_url:state.shop_logo_url,shop_banner_url:state.shop_banner_url,shop_description:description.value.trim()})});Object.assign(state,d.shop);paint(view,state);status.textContent=t.saved;}catch(e){status.textContent=e.message;}finally{busy=false;lock();}};retry.onclick=load;
+    const label=el('label',{},t.description);label.append(description);root.append(heading,preview,fields,label,save,retry,status);main.prepend(root);await load();
+  }
+  async function storefront(){const id=new URLSearchParams(location.search).get('seller_id');if(!id)return;try{const d=await request('/api/storefront?seller_id='+encodeURIComponent(id));const main=document.querySelector('main');if(!main)return;const root=el('section',{class:'pm-shop-branding'}),view=identity(root,'h1');view.name.setAttribute('translate','no');paint(view,d.shop);main.prepend(root);const title=document.getElementById('shopName');if(title){title.textContent=d.shop.shop_name;title.hidden=true;}}catch{/* Older backends retain the existing product-based shop header. */}}
+  function start(){if(location.pathname.endsWith('/seller-store.html'))storefront();else editor();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();

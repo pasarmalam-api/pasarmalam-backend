@@ -6,6 +6,7 @@ import delivery
 import cod_policy
 import branches
 import seller_shops
+import shop_branding
 import seller_ai
 import chat
 import easyparcel
@@ -1054,6 +1055,9 @@ def migrate_users(con):
     columns = table_columns(con, "users")
     additions = {
         "shop_owner_id": "INTEGER NOT NULL DEFAULT 0",
+        "shop_logo_url": "TEXT NOT NULL DEFAULT ''",
+        "shop_banner_url": "TEXT NOT NULL DEFAULT ''",
+        "shop_description": "TEXT NOT NULL DEFAULT ''",
         "delivery_location": "TEXT DEFAULT ''",
         "shop_open": "INTEGER DEFAULT 1",
         "shop_category": "TEXT DEFAULT ''",
@@ -1535,6 +1539,8 @@ class Handler(BaseHTTPRequestHandler):
                 "/api/seller/profile": self.seller_profile,
                 "/api/seller/branches": self.seller_branches,
                 "/api/seller/shops": self.seller_shops,
+                "/api/seller/branding": self.seller_branding,
+                "/api/storefront": lambda: self.storefront(query),
                 "/api/product/branches": lambda: self.product_branches(query),
                 "/api/messages": lambda: self.list_table("messages", "messages"),
                 "/api/reviews": lambda: self.list_table("reviews", "reviews"),
@@ -1640,6 +1646,8 @@ class Handler(BaseHTTPRequestHandler):
                 self.seller_branches(data)
             elif parsed.path == "/api/seller/shops" and method == "POST":
                 self.seller_shops(data)
+            elif parsed.path == "/api/seller/branding" and method == "POST":
+                self.seller_branding(data)
             elif parsed.path == "/api/seller/shops/switch" and method == "POST":
                 self.switch_shop(data)
             elif parsed.path == "/api/delivery/pickup" and method == "POST":
@@ -1792,6 +1800,21 @@ class Handler(BaseHTTPRequestHandler):
         with connect() as con:
             point = delivery.pickup(con, user["id"]) if data is None else delivery.save_pickup(con, user["id"], data)
         send_json(self, 200, {"pickup": point})
+
+    def storefront(self, query):
+        seller_id = int(query.get('seller_id', ['0'])[0])
+        with connect() as con:
+            shop = shop_branding.read(con, seller_id)
+        send_json(self, 200, {'shop': shop})
+
+
+    def seller_branding(self, data=None):
+        user = self.require_user('seller')
+        with connect() as con:
+            shop = (shop_branding.read(con, user['id'], public=False) if data is None
+                    else shop_branding.save(con, user['id'], data))
+        send_json(self, 200, {'shop': shop})
+
 
     def seller_shops(self, data=None):
         user = self.require_user('seller')

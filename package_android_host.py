@@ -29,6 +29,7 @@ if args.cache_patch:
     print(output)
     raise SystemExit(0)
 shared = {'workspace-ui.css', 'store-types.js', 'seller-entry-language.js', 'selling-types.js', 'selling-types.css'}
+shared.update({'shop-branding.js', 'shop-branding.css'})
 entries = {}
 for path in paths:
     relative = path.removeprefix('landing-site-v2/')

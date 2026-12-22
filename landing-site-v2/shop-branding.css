@@ -1,0 +1,13 @@
+.pm-shop-branding{min-width:0;margin:0 0 20px;background:#fff;color:#162924;overflow:hidden}
+.pm-shop-cover{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;background:#e6f4f0;border-radius:8px}
+.pm-shop-identity{display:flex;align-items:center;gap:14px;padding:16px 0;min-width:0}
+.pm-shop-identity>div{min-width:0}.pm-shop-identity h1,.pm-shop-identity h3{margin:0;font-size:22px;overflow-wrap:anywhere}
+.pm-shop-avatar{display:block;flex:0 0 80px;width:80px!important;height:80px;aspect-ratio:1;object-fit:contain;background:#f7f8fa;border:1px solid #dce5e1;border-radius:8px}
+.pm-shop-description{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 16px;max-width:70ch}
+.pm-branding-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:12px 0}
+.pm-branding-fields label{display:grid;align-content:start;gap:8px;min-width:0}.pm-branding-fields input{max-width:100%;min-width:0}
+.pm-branding-fields button{justify-self:start}.pm-branding-edit textarea{width:100%;min-height:80px;resize:vertical}
+.pm-branding-edit [role=status]{min-height:20px;overflow-wrap:anywhere}.pm-branding-edit button{min-height:40px}
+.pm-branding-edit{border-bottom:1px solid #dce5e1;padding:0 0 20px;margin-bottom:20px}
+.pm-shop-branding [hidden]{display:none!important}
+@media(max-width:480px){.pm-branding-fields{grid-template-columns:1fr}.pm-shop-avatar{flex-basis:64px;width:64px!important;height:64px}.pm-shop-identity h1{font-size:20px}.pm-shop-cover{aspect-ratio:3/1}}
